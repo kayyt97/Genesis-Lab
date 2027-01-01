@@ -93,9 +93,9 @@ function runVirtualLab(study: CopilotStudyDesign): CopilotEngineRun {
 
 function runFoundry(study: CopilotStudyDesign): CopilotEngineRun {
   const plan = study.simulationPlan;
-  const organism = getReferenceOrganism(plan.foundry?.organismId || 'GF-HSAP') ?? getReferenceOrganism('GF-HSAP');
+  const organism = plan.foundry?.organismId ? getReferenceOrganism(plan.foundry.organismId) : undefined;
   if (!organism) {
-    throw new Error('Human reference genome is not available in Genome Foundry.');
+    throw new Error('A valid Genome Foundry reference organism is required. Identifiers are not invented.');
   }
   let state = createSimulationState(organism.id);
   const notes: string[] = [];
@@ -105,9 +105,11 @@ function runFoundry(study: CopilotStudyDesign): CopilotEngineRun {
       notes.push(`Gene ${annotation.symbol} is not in the Foundry seed catalogue; the annotation was not applied.`);
       continue;
     }
-    const kind = VALID_KINDS.includes(annotation.kind as HypotheticalChangeKind)
-      ? (annotation.kind as HypotheticalChangeKind)
-      : 'regulatory-uncertainty';
+    if (!VALID_KINDS.includes(annotation.kind as HypotheticalChangeKind)) {
+      notes.push(`Annotation type ${annotation.kind} is unsupported and was not applied.`);
+      continue;
+    }
+    const kind = annotation.kind as HypotheticalChangeKind;
     state = addHypotheticalAnnotation(state, organism, gene, kind, annotation.note);
   }
 

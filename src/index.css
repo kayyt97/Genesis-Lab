@@ -3025,6 +3025,21 @@ input[type="range"] {
   grid-template-columns: 1fr;
 }
 
+.copilot-foundry-editor,
+.copilot-annotation-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.copilot-annotation-card {
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+}
+
 @media (max-width: 768px) {
   .copilot-grid { grid-template-columns: 1fr; }
   .copilot-fab { top: 12px; bottom: auto; right: 12px; }

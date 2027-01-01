@@ -38,6 +38,10 @@ export const simulationPlanSchema = z.object({
           symbol: z.string(),
           kind: z.string(),
           note: z.string(),
+          evidenceClassification: evidenceLabelSchema.optional(),
+          rationale: z.string().optional(),
+          functionalConsequences: z.string().optional(),
+          uncertainties: z.string().optional(),
         }),
       ),
     })
