@@ -23,6 +23,12 @@ bun test src/tests
 
 Do not deploy unfinished work or change production deployment settings without explicit approval.
 
+## Research Copilot
+
+Genesis Research Copilot is documented in [`docs/RESEARCH-COPILOT.md`](docs/RESEARCH-COPILOT.md).
+
+The only secret the owner must supply for AI calls is the server-side environment variable `PPQ_API_KEY`. Also set `COPILOT_ADMIN_EMAILS` so only authorised accounts can use the shared PPQ balance. Never put the API key in frontend code or Git.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

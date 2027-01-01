@@ -20,6 +20,7 @@ const navItems = [
   { path: '/results', label: 'Results', icon: '▤' },
   { path: '/notebook', label: 'Research Notebook', icon: '▣' },
   { path: '/assistant', label: 'Research Assistant', icon: '💬' },
+  { path: '/copilot', label: 'Research Copilot', icon: '✦' },
   { path: '/teaching', label: 'Teaching Mode', icon: '📖' },
   { path: '/glossary', label: 'Glossary', icon: '?' },
   { path: '/safety', label: 'Safety', icon: '⚠' },

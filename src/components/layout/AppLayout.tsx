@@ -3,6 +3,7 @@ import { Sidebar } from './Sidebar';
 import { AppFooter } from './AppFooter';
 import { DisclaimerBanner } from '../ui/DisclaimerBanner';
 import { LanguageControl } from '../ui/LanguageControl';
+import { CopilotDrawer } from '../copilot/CopilotDrawer';
 import { useAppState } from '../../store/AppContext';
 
 export function AppLayout() {
@@ -22,6 +23,7 @@ export function AppLayout() {
         </div>
         <AppFooter />
       </main>
+      <CopilotDrawer />
     </div>
   );
 }

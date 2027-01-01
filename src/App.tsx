@@ -23,6 +23,7 @@ import { VirtualMicroscopePage } from './pages/VirtualMicroscope';
 import { EquipmentLabPage } from './pages/EquipmentLab';
 import { TeachingModePage } from './pages/TeachingMode';
 import { ResearchAssistantPage } from './pages/ResearchAssistant';
+import { ResearchCopilotPage } from './pages/ResearchCopilot';
 import { GenomeFoundryPage } from './pages/GenomeFoundry';
 
 export default function App() {
@@ -51,6 +52,7 @@ export default function App() {
             <Route path="equipment" element={<EquipmentLabPage />} />
             <Route path="teaching" element={<TeachingModePage />} />
             <Route path="assistant" element={<ResearchAssistantPage />} />
+            <Route path="copilot" element={<ResearchCopilotPage />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="safety" element={<SafetyPage />} />
             <Route path="settings" element={<SettingsPage />} />

@@ -35,3 +35,11 @@ export function badRequest(code: string, message: string): AppError {
 export function tooManyRequests(message = 'Too many requests'): AppError {
   return new AppError(429, 'RATE_LIMITED', message);
 }
+
+export function paymentRequired(code: string, message: string): AppError {
+  return new AppError(402, code, message);
+}
+
+export function serviceUnavailable(code: string, message: string): AppError {
+  return new AppError(503, code, message);
+}
