@@ -16,6 +16,10 @@ export type PpqCompletionRequest = {
   maxTokens: number;
   temperature?: number;
   json?: boolean;
+  jsonSchema?: {
+    name: string;
+    schema: Record<string, unknown>;
+  };
   signal?: AbortSignal;
 };
 
@@ -33,6 +37,7 @@ export type FetchLike = typeof fetch;
 type ModelsCache = {
   fetchedAt: number;
   pricing: Record<string, ModelPricing>;
+  structuredOutputs: Record<string, boolean>;
 };
 
 const MODELS_TTL_MS = 6 * 60 * 60 * 1000;
@@ -61,22 +66,36 @@ export async function loadPpqPricing(
     const body = (await response.json()) as {
       data?: Array<{
         id?: string;
+        supported_parameters?: string[];
         pricing?: { input_per_1M_tokens?: number; output_per_1M_tokens?: number };
       }>;
     };
     const pricing: Record<string, ModelPricing> = { ...FALLBACK_PRICING };
+    const structuredOutputs: Record<string, boolean> = {};
     for (const model of body.data ?? []) {
-      if (!model.id || !model.pricing) continue;
+      if (!model.id) continue;
+      structuredOutputs[model.id] = Boolean(
+        model.supported_parameters?.includes('structured_outputs') ||
+          model.supported_parameters?.includes('response_format'),
+      );
+      if (!model.pricing) continue;
       const input = Number(model.pricing.input_per_1M_tokens);
       const output = Number(model.pricing.output_per_1M_tokens);
       if (!Number.isFinite(input) || !Number.isFinite(output)) continue;
       pricing[model.id] = { id: model.id, inputPer1M: input, outputPer1M: output };
     }
-    modelsCache = { fetchedAt: Date.now(), pricing };
+    modelsCache = { fetchedAt: Date.now(), pricing, structuredOutputs };
     return pricing;
   } catch {
     return { ...FALLBACK_PRICING };
   }
+}
+
+export function modelSupportsStructuredOutputs(modelId: string): boolean {
+  if (modelsCache?.structuredOutputs[modelId] != null) {
+    return modelsCache.structuredOutputs[modelId];
+  }
+  return modelId === 'openai/gpt-6.2-sol' || modelId === 'openai/gpt-6-luna';
 }
 
 export async function createPpqCompletion(
@@ -97,7 +116,16 @@ export async function createPpqCompletion(
     max_tokens: request.maxTokens,
     temperature: request.temperature ?? 0.2,
   };
-  if (request.json) {
+  if (request.jsonSchema && modelSupportsStructuredOutputs(request.model)) {
+    payload.response_format = {
+      type: 'json_schema',
+      json_schema: {
+        name: request.jsonSchema.name,
+        strict: true,
+        schema: request.jsonSchema.schema,
+      },
+    };
+  } else if (request.json) {
     payload.response_format = { type: 'json_object' };
   }
 

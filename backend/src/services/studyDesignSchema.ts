@@ -133,6 +133,13 @@ export const analysisSchema = z.object({
 
 export type StudyAnalysis = z.infer<typeof analysisSchema>;
 
+export function formatZodIssues(error: z.ZodError): string[] {
+  return error.issues.slice(0, 12).map((issue) => {
+    const path = issue.path.length ? issue.path.join('.') : '(root)';
+    return `${path}: ${issue.message}`;
+  });
+}
+
 export function extractJsonObject(text: string): unknown {
   const trimmed = text.trim();
   try {
