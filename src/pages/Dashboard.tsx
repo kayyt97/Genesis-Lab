@@ -72,6 +72,14 @@ export function DashboardPage() {
           </div>
         </Card>
 
+        <Card title="Genome Foundry" className="span-2">
+          <p className="text-muted">
+            Independent computational genomics division for public reference genomes, comparative trait evidence,
+            and labelled hypothetical phenotype models. Existing Genesis Lab modules are unchanged.
+          </p>
+          <Link to="/genome-foundry" className="link-action">Open Genome Foundry →</Link>
+        </Card>
+
         <Card title="Quick Actions">
           <div className="quick-actions">
             <Link to="/experiment-builder"><Button variant="primary">New Experiment</Button></Link>
@@ -81,6 +89,7 @@ export function DashboardPage() {
             <Link to="/glossary"><Button variant="secondary">Open Glossary</Button></Link>
             <Link to="/hypothesis-builder"><Button variant="secondary">Hypothesis Builder</Button></Link>
             <Link to="/microscope"><Button variant="secondary">Digital Microscope</Button></Link>
+            <Link to="/genome-foundry"><Button variant="secondary">Genome Foundry</Button></Link>
           </div>
         </Card>
 

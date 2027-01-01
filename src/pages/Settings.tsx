@@ -5,12 +5,14 @@ import { Button } from '../components/ui/Button';
 import { useAppState } from '../store/AppContext';
 import { LanguageControl } from '../components/ui/LanguageControl';
 import { THERAPEUTIC_DESIGNS_STORAGE_KEY } from '../services/therapeuticDesignPersistence';
+import { clearFoundryCache } from '../genomeFoundry/services/cacheStore';
 
 const STORAGE_KEYS = [
   'genesis-lab-state-v1',
   'genesis-lab-state-v2',
   'genesis-lab-state-v3',
   THERAPEUTIC_DESIGNS_STORAGE_KEY,
+  'genesis-genome-foundry-experiments-v1',
 ];
 
 export function SettingsPage() {
@@ -30,6 +32,7 @@ export function SettingsPage() {
     for (const key of STORAGE_KEYS) {
       localStorage.removeItem(key);
     }
+    clearFoundryCache();
     dispatch({ type: 'SET_GENOME_UPLOAD', payload: null });
     window.location.reload();
   };
@@ -144,6 +147,7 @@ export function SettingsPage() {
                 <li>Research notebook entries</li>
                 <li>Uploaded genomic data and simulation copies</li>
                 <li>Therapeutic designs and project state</li>
+                <li>Genome Foundry experiments and cached public-database lookups</li>
               </ul>
               <div className="clear-data-actions">
                 <Button variant="danger" onClick={clearLocalData}>Confirm Clear All</Button>

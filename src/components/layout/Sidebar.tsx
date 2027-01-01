@@ -12,6 +12,7 @@ const navItems = [
   { path: '/molecule-explorer', label: 'Molecule Explorer', icon: '⬢' },
   { path: '/molecular-library', label: 'Molecular Library', icon: '⬡' },
   { path: '/genome-explorer', label: 'Genome Explorer', icon: '🧬' },
+  { path: '/genome-foundry', label: 'Genome Foundry', icon: '⌘' },
   { path: '/pathway-explorer', label: 'Pathway Explorer', icon: '↯' },
   { path: '/therapeutic-design', label: 'Therapeutic Design', icon: '✚' },
   { path: '/microscope', label: 'Virtual Microscope', icon: '🔬' },

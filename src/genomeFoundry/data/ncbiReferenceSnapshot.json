@@ -1,0 +1,3324 @@
+{
+  "datasetVersion": "ncbi-datasets-v2-snapshot-2027-01-01",
+  "retrievedOn": "2027-01-01",
+  "retrievedAt": "2027-01-01T00:49:09.875169+00:00",
+  "sources": [
+    "https://api.ncbi.nlm.nih.gov/datasets/v2/",
+    "https://www.ncbi.nlm.nih.gov/datasets/",
+    "https://rest.ensembl.org/",
+    "https://rest.uniprot.org/",
+    "https://www.ebi.ac.uk/QuickGO/"
+  ],
+  "organisms": [
+    {
+      "id": "GF-XTROP",
+      "taxonId": 8364,
+      "scientificName": "Xenopus tropicalis",
+      "commonName": "tropical clawed frog",
+      "ensemblSpecies": "xenopus_tropicalis",
+      "ncbiCommon": "tropical clawed frog",
+      "ncbiCommonName": "tropical clawed frog",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 8292,
+          "name": "Amphibia"
+        },
+        "order": {
+          "id": 8342,
+          "name": "Anura"
+        },
+        "family": {
+          "id": 8352,
+          "name": "Pipidae"
+        },
+        "genus": {
+          "id": 8353,
+          "name": "Xenopus"
+        },
+        "species": {
+          "id": 8364,
+          "name": "Xenopus tropicalis"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_000004195.4",
+        "pairedAccession": "GCA_000004195.4",
+        "assemblyName": "UCB_Xtro_10.0",
+        "assemblyLevel": "Chromosome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2019-11-14",
+        "submitter": "University of California, Berkeley",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "1451283599",
+        "gcPercent": 40.5,
+        "chromosomeCountReported": 10,
+        "annotationName": "GCF_000004195.4-RS_2026_09",
+        "annotationReleaseDate": "2026-09-22",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 28932,
+          "protein_coding": 21901,
+          "non_coding": 6385,
+          "pseudogene": 574,
+          "other": 72
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1",
+          "length": 217471166,
+          "refseq": "NC_030677.2",
+          "genbank": "CM004443.2",
+          "gcPercent": 40,
+          "ucsc": "chr1"
+        },
+        {
+          "name": "2",
+          "length": 181034961,
+          "refseq": "NC_030678.2",
+          "genbank": "CM004444.2",
+          "gcPercent": 40,
+          "ucsc": "chr2"
+        },
+        {
+          "name": "3",
+          "length": 153873357,
+          "refseq": "NC_030679.2",
+          "genbank": "CM004445.2",
+          "gcPercent": 40.5,
+          "ucsc": "chr3"
+        },
+        {
+          "name": "4",
+          "length": 153961319,
+          "refseq": "NC_030680.2",
+          "genbank": "CM004446.2",
+          "gcPercent": 41,
+          "ucsc": "chr4"
+        },
+        {
+          "name": "5",
+          "length": 164033575,
+          "refseq": "NC_030681.2",
+          "genbank": "CM004447.2",
+          "gcPercent": 40.5,
+          "ucsc": "chr5"
+        },
+        {
+          "name": "6",
+          "length": 154486312,
+          "refseq": "NC_030682.2",
+          "genbank": "CM004448.2",
+          "gcPercent": 40.5,
+          "ucsc": "chr6"
+        },
+        {
+          "name": "7",
+          "length": 133565930,
+          "refseq": "NC_030683.2",
+          "genbank": "CM004449.2",
+          "gcPercent": 41,
+          "ucsc": "chr7"
+        },
+        {
+          "name": "8",
+          "length": 147241510,
+          "refseq": "NC_030684.2",
+          "genbank": "CM004450.2",
+          "gcPercent": 41.5,
+          "ucsc": "chr8"
+        },
+        {
+          "name": "9",
+          "length": 91218944,
+          "refseq": "NC_030685.2",
+          "genbank": "CM004451.2",
+          "gcPercent": 42,
+          "ucsc": "chr9"
+        },
+        {
+          "name": "10",
+          "length": 52432566,
+          "refseq": "NC_030686.2",
+          "genbank": "CM004452.2",
+          "gcPercent": 44,
+          "ucsc": "chr10"
+        },
+        {
+          "name": "MT",
+          "length": 17610,
+          "refseq": "NC_006839.1",
+          "genbank": "AY789013.1",
+          "gcPercent": 42.5,
+          "ucsc": "chrM"
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "100125152",
+          "symbol": "tyr",
+          "description": "tyrosinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000011738"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030678.2",
+          "start": 167814700,
+          "end": 167828679,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100101790",
+          "symbol": "mitf",
+          "description": "melanocyte inducing transcription factor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "4",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000039276"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030680.2",
+          "start": 141515894,
+          "end": 141678634,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100496792",
+          "symbol": "mc1r",
+          "description": "melanocortin 1 receptor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "4",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000041570"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030680.2",
+          "start": 59736463,
+          "end": 59744281,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100487559",
+          "symbol": "oca2",
+          "description": "oculocutaneous albinism II",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000004157"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030678.2",
+          "start": 114404962,
+          "end": 114534482,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100490024",
+          "symbol": "slc24a5",
+          "description": "solute carrier family 24 member 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "3",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000018406"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030679.2",
+          "start": 103630577,
+          "end": 103654430,
+          "orientation": "plus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "448447",
+          "symbol": "pax6",
+          "description": "paired box 6",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "4",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000008175"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030680.2",
+          "start": 19055212,
+          "end": 19079444,
+          "orientation": "plus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "619589",
+          "symbol": "tbx5",
+          "description": "T-box 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000017688"
+          ],
+          "swissProtAccessions": [
+            "Q3SA47"
+          ],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030677.2",
+          "start": 145923455,
+          "end": 145969017,
+          "orientation": "plus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100487601",
+          "symbol": "shh",
+          "description": "sonic hedgehog",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000045486"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030682.2",
+          "start": 17002882,
+          "end": 17023309,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "493525",
+          "symbol": "fgf8",
+          "description": "fibroblast growth factor 8",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000014474"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030683.2",
+          "start": 31012194,
+          "end": 31021892,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100216090",
+          "symbol": "kit",
+          "description": "KIT proto-oncogene receptor tyrosine kinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000021049"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030677.2",
+          "start": 40158930,
+          "end": 40190076,
+          "orientation": "plus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "549230",
+          "symbol": "tyrp1",
+          "description": "tyrosinase-related protein 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000012905"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030677.2",
+          "start": 124987962,
+          "end": 124998611,
+          "orientation": "minus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "549915",
+          "symbol": "dct",
+          "description": "dopachrome tautomerase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000010942"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030678.2",
+          "start": 122698153,
+          "end": 122710863,
+          "orientation": "plus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100216090",
+          "symbol": "kit",
+          "description": "KIT proto-oncogene receptor tyrosine kinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Xenopus tropicalis",
+          "ensemblGeneIds": [
+            "ENSXETG00000021049"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000004195.4",
+          "sequenceAccession": "NC_030677.2",
+          "start": 40158930,
+          "end": 40190076,
+          "orientation": "plus",
+          "nomenclatureAuthority": "Xenbase",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": "xenopus_tropicalis",
+        "assemblyName": "UCB_Xtro_10.0",
+        "assemblyAccession": "GCA_000004195.4",
+        "karyotype": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "MT"
+        ],
+        "retrievedOn": "2027-01-01",
+        "note": "Ensembl assembly may differ from the current NCBI RefSeq reference assembly."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_000004195.4",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000004195.4/"
+        },
+        {
+          "label": "NCBI Taxonomy 8364",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8364"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "UCB_Xtro_10.0"
+    },
+    {
+      "id": "GF-AMEX",
+      "taxonId": 8296,
+      "scientificName": "Ambystoma mexicanum",
+      "commonName": "axolotl",
+      "ensemblSpecies": null,
+      "ncbiCommon": "axolotl",
+      "ncbiCommonName": "axolotl",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 8292,
+          "name": "Amphibia"
+        },
+        "order": {
+          "id": 8293,
+          "name": "Caudata"
+        },
+        "family": {
+          "id": 8294,
+          "name": "Ambystomatidae"
+        },
+        "genus": {
+          "id": 8295,
+          "name": "Ambystoma"
+        },
+        "species": {
+          "id": 8296,
+          "name": "Ambystoma mexicanum"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_040938575.1",
+        "pairedAccession": "GCA_040938575.1",
+        "assemblyName": "UKY_AmexF1_1",
+        "assemblyLevel": "Chromosome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2024-07-30",
+        "submitter": "University of Kentucky",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "29117848270",
+        "gcPercent": 46.5,
+        "chromosomeCountReported": 21,
+        "annotationName": "GCF_040938575.1-RS_2024_10",
+        "annotationReleaseDate": "2024-10-03",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 135668,
+          "protein_coding": 24121,
+          "non_coding": 98606,
+          "pseudogene": 12919,
+          "other": 22
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1p",
+          "length": 1522428745,
+          "refseq": "NC_090921.1",
+          "genbank": "CM082193.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "1q",
+          "length": 1556349587,
+          "refseq": "NC_090922.1",
+          "genbank": "CM082194.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "2p",
+          "length": 1517496340,
+          "refseq": "NC_090923.1",
+          "genbank": "CM082195.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "2q",
+          "length": 1493858272,
+          "refseq": "NC_090924.1",
+          "genbank": "CM082196.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "3p",
+          "length": 1273943533,
+          "refseq": "NC_090925.1",
+          "genbank": "CM082197.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "3q",
+          "length": 1309048778,
+          "refseq": "NC_090926.1",
+          "genbank": "CM082198.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "4p",
+          "length": 1298128260,
+          "refseq": "NC_090927.1",
+          "genbank": "CM082199.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "4q",
+          "length": 1321645039,
+          "refseq": "NC_090928.1",
+          "genbank": "CM082200.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "5p",
+          "length": 1387282310,
+          "refseq": "NC_090930.1",
+          "genbank": "CM082201.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "5q",
+          "length": 1405184295,
+          "refseq": "NC_090933.1",
+          "genbank": "CM082202.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "6p",
+          "length": 1555688883,
+          "refseq": "NC_090935.1",
+          "genbank": "CM082203.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "6q",
+          "length": 1688878803,
+          "refseq": "NC_090937.1",
+          "genbank": "CM082204.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "7p",
+          "length": 989673443,
+          "refseq": "NC_090939.1",
+          "genbank": "CM082205.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "7q",
+          "length": 1171543370,
+          "refseq": "NC_090941.1",
+          "genbank": "CM082206.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "8",
+          "length": 1740248193,
+          "refseq": "NC_090929.1",
+          "genbank": "CM082207.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "9",
+          "length": 1562490720,
+          "refseq": "NC_090931.1",
+          "genbank": "CM082208.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "10",
+          "length": 1712875843,
+          "refseq": "NC_090932.1",
+          "genbank": "CM082209.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "11",
+          "length": 1489131749,
+          "refseq": "NC_090934.1",
+          "genbank": "CM082210.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "12",
+          "length": 1258501305,
+          "refseq": "NC_090936.1",
+          "genbank": "CM082211.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "13",
+          "length": 848590089,
+          "refseq": "NC_090938.1",
+          "genbank": "CM082212.1",
+          "gcPercent": 47,
+          "ucsc": null
+        },
+        {
+          "name": "14",
+          "length": 675505429,
+          "refseq": "NC_090940.1",
+          "genbank": "CM082213.1",
+          "gcPercent": 47,
+          "ucsc": null
+        },
+        {
+          "name": "MT",
+          "length": 16369,
+          "refseq": "NC_005797.1",
+          "genbank": "AJ584639.1",
+          "gcPercent": 33.5,
+          "ucsc": null
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "138528009",
+          "symbol": "TYR",
+          "description": "tyrosinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7q",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090941.1",
+          "start": 885526923,
+          "end": 885702858,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138566479",
+          "symbol": "MITF",
+          "description": "melanocyte inducing transcription factor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2p",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090923.1",
+          "start": 451885917,
+          "end": 452823106,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138525144",
+          "symbol": "MC1R",
+          "description": "melanocortin 1 receptor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1q",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090922.1",
+          "start": 75472497,
+          "end": 75475599,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138526179",
+          "symbol": "OCA2",
+          "description": "OCA2 melanosomal transmembrane protein",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7p",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090939.1",
+          "start": 596123240,
+          "end": 597500313,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138504358",
+          "symbol": "SLC24A5",
+          "description": "solute carrier family 24 member 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "11",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090934.1",
+          "start": 1299100599,
+          "end": 1299246707,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138503661",
+          "symbol": "PAX6",
+          "description": "paired box 6",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "11",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090934.1",
+          "start": 687961677,
+          "end": 688020596,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138492203",
+          "symbol": "TBX5",
+          "description": "T-box transcription factor 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "10",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090932.1",
+          "start": 1254288531,
+          "end": 1254697830,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138569723",
+          "symbol": "SHH",
+          "description": "sonic hedgehog signaling molecule",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2q",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090924.1",
+          "start": 733052897,
+          "end": 733085916,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138473109",
+          "symbol": "FGF8",
+          "description": "fibroblast growth factor 8",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "8",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090929.1",
+          "start": 1460156415,
+          "end": 1460174325,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138516480",
+          "symbol": "KIT",
+          "description": "KIT proto-oncogene, receptor tyrosine kinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6q",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090937.1",
+          "start": 1091062944,
+          "end": 1091169560,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138510357",
+          "symbol": "TYRP1",
+          "description": "tyrosinase related protein 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6p",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [
+            "P55027"
+          ],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090935.1",
+          "start": 1296032120,
+          "end": 1296040713,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "138528369",
+          "symbol": "DCT",
+          "description": "dopachrome tautomerase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7q",
+          "taxonomicName": "Ambystoma mexicanum",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_040938575.1",
+          "sequenceAccession": "NC_090941.1",
+          "start": 133476685,
+          "end": 133584458,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": null,
+        "available": false,
+        "note": "Ensembl REST did not resolve Ambystoma mexicanum at retrieval time. NCBI remains the reference source for this organism."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_040938575.1",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_040938575.1/"
+        },
+        {
+          "label": "NCBI Taxonomy 8296",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8296"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "UKY_AmexF1_1"
+    },
+    {
+      "id": "GF-DRE",
+      "taxonId": 7955,
+      "scientificName": "Danio rerio",
+      "commonName": "zebrafish",
+      "ensemblSpecies": "danio_rerio",
+      "ncbiCommon": "zebrafish",
+      "ncbiCommonName": "zebrafish",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 186623,
+          "name": "Actinopteri"
+        },
+        "order": {
+          "id": 7952,
+          "name": "Cypriniformes"
+        },
+        "family": {
+          "id": 2743709,
+          "name": "Danionidae"
+        },
+        "genus": {
+          "id": 7954,
+          "name": "Danio"
+        },
+        "species": {
+          "id": 7955,
+          "name": "Danio rerio"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_052040795.2",
+        "pairedAccession": "GCA_052040795.2",
+        "assemblyName": "GRCz13ab",
+        "assemblyLevel": "Complete Genome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2026-08-28",
+        "submitter": "National Human Genome Research Institute",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "1455310570",
+        "gcPercent": 37,
+        "chromosomeCountReported": 25,
+        "annotationName": "GCF_052040795.2-RS_2026_08",
+        "annotationReleaseDate": "2026-08-31",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 54900,
+          "protein_coding": 28509,
+          "non_coding": 25636,
+          "pseudogene": 710,
+          "other": 45
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1",
+          "length": 62059388,
+          "refseq": "NC_141021.1",
+          "genbank": "CM124807.1",
+          "gcPercent": 36,
+          "ucsc": null
+        },
+        {
+          "name": "2",
+          "length": 63929756,
+          "refseq": "NC_141022.1",
+          "genbank": "CM124808.1",
+          "gcPercent": 37,
+          "ucsc": null
+        },
+        {
+          "name": "3",
+          "length": 68254675,
+          "refseq": "NC_141023.1",
+          "genbank": "CM124809.1",
+          "gcPercent": 38,
+          "ucsc": null
+        },
+        {
+          "name": "4",
+          "length": 81415375,
+          "refseq": "NC_141024.2",
+          "genbank": "CM124810.2",
+          "gcPercent": 38,
+          "ucsc": null
+        },
+        {
+          "name": "5",
+          "length": 80337423,
+          "refseq": "NC_141025.1",
+          "genbank": "CM124811.1",
+          "gcPercent": 38,
+          "ucsc": null
+        },
+        {
+          "name": "6",
+          "length": 62577045,
+          "refseq": "NC_141026.1",
+          "genbank": "CM124812.1",
+          "gcPercent": 36.5,
+          "ucsc": null
+        },
+        {
+          "name": "7",
+          "length": 81255207,
+          "refseq": "NC_141027.1",
+          "genbank": "CM124813.1",
+          "gcPercent": 37.5,
+          "ucsc": null
+        },
+        {
+          "name": "8",
+          "length": 62178139,
+          "refseq": "NC_141028.1",
+          "genbank": "CM124814.1",
+          "gcPercent": 38,
+          "ucsc": null
+        },
+        {
+          "name": "9",
+          "length": 59124936,
+          "refseq": "NC_141029.1",
+          "genbank": "CM124815.1",
+          "gcPercent": 36.5,
+          "ucsc": null
+        },
+        {
+          "name": "10",
+          "length": 49708151,
+          "refseq": "NC_141030.1",
+          "genbank": "CM124816.1",
+          "gcPercent": 37.5,
+          "ucsc": null
+        },
+        {
+          "name": "11",
+          "length": 48658602,
+          "refseq": "NC_141031.1",
+          "genbank": "CM124817.1",
+          "gcPercent": 36,
+          "ucsc": null
+        },
+        {
+          "name": "12",
+          "length": 52200880,
+          "refseq": "NC_141032.1",
+          "genbank": "CM124818.1",
+          "gcPercent": 36,
+          "ucsc": null
+        },
+        {
+          "name": "13",
+          "length": 55646049,
+          "refseq": "NC_141033.1",
+          "genbank": "CM124819.1",
+          "gcPercent": 36.5,
+          "ucsc": null
+        },
+        {
+          "name": "14",
+          "length": 58556157,
+          "refseq": "NC_141034.1",
+          "genbank": "CM124820.1",
+          "gcPercent": 37.5,
+          "ucsc": null
+        },
+        {
+          "name": "15",
+          "length": 52216894,
+          "refseq": "NC_141035.1",
+          "genbank": "CM124821.1",
+          "gcPercent": 37,
+          "ucsc": null
+        },
+        {
+          "name": "16",
+          "length": 61199468,
+          "refseq": "NC_141036.1",
+          "genbank": "CM124822.1",
+          "gcPercent": 37,
+          "ucsc": null
+        },
+        {
+          "name": "17",
+          "length": 59431669,
+          "refseq": "NC_141037.1",
+          "genbank": "CM124823.1",
+          "gcPercent": 37.5,
+          "ucsc": null
+        },
+        {
+          "name": "18",
+          "length": 54548141,
+          "refseq": "NC_141038.1",
+          "genbank": "CM124824.1",
+          "gcPercent": 36.5,
+          "ucsc": null
+        },
+        {
+          "name": "19",
+          "length": 51337948,
+          "refseq": "NC_141039.2",
+          "genbank": "CM124825.2",
+          "gcPercent": 36.5,
+          "ucsc": null
+        },
+        {
+          "name": "20",
+          "length": 60220035,
+          "refseq": "NC_141040.1",
+          "genbank": "CM124826.1",
+          "gcPercent": 37.5,
+          "ucsc": null
+        },
+        {
+          "name": "21",
+          "length": 51795025,
+          "refseq": "NC_141041.1",
+          "genbank": "CM124827.1",
+          "gcPercent": 38,
+          "ucsc": null
+        },
+        {
+          "name": "22",
+          "length": 42385672,
+          "refseq": "NC_141042.1",
+          "genbank": "CM124828.1",
+          "gcPercent": 37,
+          "ucsc": null
+        },
+        {
+          "name": "23",
+          "length": 50378552,
+          "refseq": "NC_141043.1",
+          "genbank": "CM124829.1",
+          "gcPercent": 37.5,
+          "ucsc": null
+        },
+        {
+          "name": "24",
+          "length": 45379863,
+          "refseq": "NC_141044.1",
+          "genbank": "CM124830.1",
+          "gcPercent": 37,
+          "ucsc": null
+        },
+        {
+          "name": "25",
+          "length": 40515520,
+          "refseq": "NC_141045.1",
+          "genbank": "CM124831.1",
+          "gcPercent": 36.5,
+          "ucsc": null
+        },
+        {
+          "name": "MT",
+          "length": 16596,
+          "refseq": "NC_002333.2",
+          "genbank": "AC024175.3",
+          "gcPercent": 40,
+          "ucsc": "chrM"
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "30207",
+          "symbol": "tyr",
+          "description": "tyrosinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "15",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180032014"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141035.1",
+          "start": 46598057,
+          "end": 46619498,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30080",
+          "symbol": "mitfa",
+          "description": "melanocyte inducing transcription factor a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180009659"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141026.1",
+          "start": 45507412,
+          "end": 45549423,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "114833",
+          "symbol": "mitfb",
+          "description": "melanocyte inducing transcription factor b",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "23",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180026942"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141043.1",
+          "start": 773082,
+          "end": 835807,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "353151",
+          "symbol": "mc1r",
+          "description": "melanocortin 1 receptor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "18",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180039844"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141038.1",
+          "start": 32931622,
+          "end": 32934529,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "567419",
+          "symbol": "oca2",
+          "description": "oculocutaneous albinism II",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180012068"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141026.1",
+          "start": 40040079,
+          "end": 40218959,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "570312",
+          "symbol": "slc24a5",
+          "description": "solute carrier family 24 member 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "18",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180026592"
+          ],
+          "swissProtAccessions": [
+            "Q49SH1"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141038.1",
+          "start": 706215,
+          "end": 720292,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30567",
+          "symbol": "pax6a",
+          "description": "paired box 6a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "25",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180028786"
+          ],
+          "swissProtAccessions": [
+            "P26630"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141045.1",
+          "start": 16266308,
+          "end": 16348543,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30071",
+          "symbol": "tbx5a",
+          "description": "T-box transcription factor 5a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180007498"
+          ],
+          "swissProtAccessions": [
+            "Q9IAK8"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141025.1",
+          "start": 79987629,
+          "end": 80030716,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30071",
+          "symbol": "tbx5a",
+          "description": "T-box transcription factor 5a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180007498"
+          ],
+          "swissProtAccessions": [
+            "Q9IAK8"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141025.1",
+          "start": 79987629,
+          "end": 80030716,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30269",
+          "symbol": "shha",
+          "description": "sonic hedgehog signaling molecule a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180004864"
+          ],
+          "swissProtAccessions": [
+            "Q92008"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141027.1",
+          "start": 41102857,
+          "end": 41210977,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30538",
+          "symbol": "fgf8a",
+          "description": "fibroblast growth factor 8a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "13",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180016683"
+          ],
+          "swissProtAccessions": [
+            "O57341"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141033.1",
+          "start": 31029726,
+          "end": 31056576,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30538",
+          "symbol": "fgf8a",
+          "description": "fibroblast growth factor 8a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "13",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180016683"
+          ],
+          "swissProtAccessions": [
+            "O57341"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141033.1",
+          "start": 31029726,
+          "end": 31056576,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30256",
+          "symbol": "kita",
+          "description": "KIT proto-oncogene, receptor tyrosine kinase a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "20",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180034170"
+          ],
+          "swissProtAccessions": [
+            "Q8JFR5"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141040.1",
+          "start": 26085372,
+          "end": 26188908,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "30256",
+          "symbol": "kita",
+          "description": "KIT proto-oncogene, receptor tyrosine kinase a",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "20",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180034170"
+          ],
+          "swissProtAccessions": [
+            "Q8JFR5"
+          ],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141040.1",
+          "start": 26085372,
+          "end": 26188908,
+          "orientation": "minus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "437022",
+          "symbol": "tyrp1b",
+          "description": "tyrosinase-related protein 1b",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180023440"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141021.1",
+          "start": 20810291,
+          "end": 20823476,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "437022",
+          "symbol": "tyrp1b",
+          "description": "tyrosinase-related protein 1b",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180023440"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141021.1",
+          "start": 20810291,
+          "end": 20823476,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "58074",
+          "symbol": "dct",
+          "description": "dopachrome tautomerase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "9",
+          "taxonomicName": "Danio rerio",
+          "ensemblGeneIds": [
+            "ENSDARG00180026181"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_052040795.2",
+          "sequenceAccession": "NC_141029.1",
+          "start": 55785658,
+          "end": 55805219,
+          "orientation": "plus",
+          "nomenclatureAuthority": "ZFIN",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": "danio_rerio",
+        "assemblyName": "GRCz11",
+        "assemblyAccession": "GCA_000002035.4",
+        "karyotype": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "MT"
+        ],
+        "retrievedOn": "2027-01-01",
+        "note": "Ensembl assembly may differ from the current NCBI RefSeq reference assembly."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_052040795.2",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_052040795.2/"
+        },
+        {
+          "label": "NCBI Taxonomy 7955",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=7955"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "GRCz13ab"
+    },
+    {
+      "id": "GF-GGAL",
+      "taxonId": 9031,
+      "scientificName": "Gallus gallus",
+      "commonName": "chicken",
+      "ensemblSpecies": "gallus_gallus",
+      "ncbiCommon": "chicken",
+      "ncbiCommonName": "chicken",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 8782,
+          "name": "Aves"
+        },
+        "order": {
+          "id": 8976,
+          "name": "Galliformes"
+        },
+        "family": {
+          "id": 9005,
+          "name": "Phasianidae"
+        },
+        "genus": {
+          "id": 9030,
+          "name": "Gallus"
+        },
+        "species": {
+          "id": 9031,
+          "name": "Gallus gallus"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_016699485.2",
+        "pairedAccession": "GCA_016699485.1",
+        "assemblyName": "bGalGal1.mat.broiler.GRCg7b",
+        "assemblyLevel": "Chromosome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2021-01-19",
+        "submitter": "Vertebrate Genomes Project",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "1053315467",
+        "gcPercent": 42,
+        "chromosomeCountReported": 41,
+        "annotationName": "NCBI Gallus gallus Annotation Release 106",
+        "annotationReleaseDate": "2021-12-23",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 25635,
+          "protein_coding": 18023,
+          "non_coding": 7343,
+          "pseudogene": 198,
+          "other": 71
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1",
+          "length": 196449156,
+          "refseq": "NC_052532.1",
+          "genbank": "CM028482.1",
+          "gcPercent": 40.5,
+          "ucsc": null
+        },
+        {
+          "name": "2",
+          "length": 149539284,
+          "refseq": "NC_052533.1",
+          "genbank": "CM028483.1",
+          "gcPercent": 40,
+          "ucsc": null
+        },
+        {
+          "name": "3",
+          "length": 110642502,
+          "refseq": "NC_052534.1",
+          "genbank": "CM028484.1",
+          "gcPercent": 40,
+          "ucsc": null
+        },
+        {
+          "name": "4",
+          "length": 90861225,
+          "refseq": "NC_052535.1",
+          "genbank": "CM028485.1",
+          "gcPercent": 40.5,
+          "ucsc": null
+        },
+        {
+          "name": "5",
+          "length": 59506338,
+          "refseq": "NC_052536.1",
+          "genbank": "CM028486.1",
+          "gcPercent": 41.5,
+          "ucsc": null
+        },
+        {
+          "name": "6",
+          "length": 36220557,
+          "refseq": "NC_052537.1",
+          "genbank": "CM028487.1",
+          "gcPercent": 42,
+          "ucsc": null
+        },
+        {
+          "name": "7",
+          "length": 36382834,
+          "refseq": "NC_052538.1",
+          "genbank": "CM028488.1",
+          "gcPercent": 41.5,
+          "ucsc": null
+        },
+        {
+          "name": "8",
+          "length": 29578256,
+          "refseq": "NC_052539.1",
+          "genbank": "CM028489.1",
+          "gcPercent": 42,
+          "ucsc": null
+        },
+        {
+          "name": "9",
+          "length": 23733309,
+          "refseq": "NC_052540.1",
+          "genbank": "CM028490.1",
+          "gcPercent": 43,
+          "ucsc": null
+        },
+        {
+          "name": "10",
+          "length": 20453248,
+          "refseq": "NC_052541.1",
+          "genbank": "CM028491.1",
+          "gcPercent": 43.5,
+          "ucsc": null
+        },
+        {
+          "name": "11",
+          "length": 19638187,
+          "refseq": "NC_052542.1",
+          "genbank": "CM028492.1",
+          "gcPercent": 42.5,
+          "ucsc": null
+        },
+        {
+          "name": "12",
+          "length": 20119077,
+          "refseq": "NC_052543.1",
+          "genbank": "CM028493.1",
+          "gcPercent": 44,
+          "ucsc": null
+        },
+        {
+          "name": "13",
+          "length": 17905061,
+          "refseq": "NC_052544.1",
+          "genbank": "CM028494.1",
+          "gcPercent": 45,
+          "ucsc": null
+        },
+        {
+          "name": "14",
+          "length": 15331188,
+          "refseq": "NC_052545.1",
+          "genbank": "CM028495.1",
+          "gcPercent": 45.5,
+          "ucsc": null
+        },
+        {
+          "name": "15",
+          "length": 12703657,
+          "refseq": "NC_052546.1",
+          "genbank": "CM028496.1",
+          "gcPercent": 45.5,
+          "ucsc": null
+        },
+        {
+          "name": "16",
+          "length": 2706039,
+          "refseq": "NC_052547.1",
+          "genbank": "CM028497.1",
+          "gcPercent": 57.5,
+          "ucsc": null
+        },
+        {
+          "name": "17",
+          "length": 11092391,
+          "refseq": "NC_052548.1",
+          "genbank": "CM028498.1",
+          "gcPercent": 48.5,
+          "ucsc": null
+        },
+        {
+          "name": "18",
+          "length": 11623896,
+          "refseq": "NC_052549.1",
+          "genbank": "CM028499.1",
+          "gcPercent": 47.5,
+          "ucsc": null
+        },
+        {
+          "name": "19",
+          "length": 10455293,
+          "refseq": "NC_052550.1",
+          "genbank": "CM028500.1",
+          "gcPercent": 47.5,
+          "ucsc": null
+        },
+        {
+          "name": "20",
+          "length": 14265659,
+          "refseq": "NC_052551.1",
+          "genbank": "CM028501.1",
+          "gcPercent": 46,
+          "ucsc": null
+        },
+        {
+          "name": "21",
+          "length": 6970754,
+          "refseq": "NC_052552.1",
+          "genbank": "CM028502.1",
+          "gcPercent": 48,
+          "ucsc": null
+        },
+        {
+          "name": "22",
+          "length": 4686657,
+          "refseq": "NC_052553.1",
+          "genbank": "CM028503.1",
+          "gcPercent": 48.5,
+          "ucsc": null
+        },
+        {
+          "name": "23",
+          "length": 6253421,
+          "refseq": "NC_052554.1",
+          "genbank": "CM028504.1",
+          "gcPercent": 51,
+          "ucsc": null
+        },
+        {
+          "name": "24",
+          "length": 6478339,
+          "refseq": "NC_052555.1",
+          "genbank": "CM028505.1",
+          "gcPercent": 49.5,
+          "ucsc": null
+        },
+        {
+          "name": "25",
+          "length": 3067737,
+          "refseq": "NC_052556.1",
+          "genbank": "CM028506.1",
+          "gcPercent": 57,
+          "ucsc": null
+        },
+        {
+          "name": "26",
+          "length": 5349051,
+          "refseq": "NC_052557.1",
+          "genbank": "CM028507.1",
+          "gcPercent": 52.5,
+          "ucsc": null
+        },
+        {
+          "name": "27",
+          "length": 5228753,
+          "refseq": "NC_052558.1",
+          "genbank": "CM028508.1",
+          "gcPercent": 52.5,
+          "ucsc": null
+        },
+        {
+          "name": "28",
+          "length": 5437364,
+          "refseq": "NC_052559.1",
+          "genbank": "CM028509.1",
+          "gcPercent": 53,
+          "ucsc": null
+        },
+        {
+          "name": "29",
+          "length": 726478,
+          "refseq": "NC_052560.1",
+          "genbank": "CM028510.1",
+          "gcPercent": 54,
+          "ucsc": null
+        },
+        {
+          "name": "30",
+          "length": 755666,
+          "refseq": "NC_052561.1",
+          "genbank": "CM028511.1",
+          "gcPercent": 59.5,
+          "ucsc": null
+        },
+        {
+          "name": "31",
+          "length": 2457334,
+          "refseq": "NC_052562.1",
+          "genbank": "CM028512.1",
+          "gcPercent": 52,
+          "ucsc": null
+        },
+        {
+          "name": "32",
+          "length": 125424,
+          "refseq": "NC_052563.1",
+          "genbank": "CM028513.1",
+          "gcPercent": 55,
+          "ucsc": null
+        },
+        {
+          "name": "33",
+          "length": 3839931,
+          "refseq": "NC_052564.1",
+          "genbank": "CM028514.1",
+          "gcPercent": 49,
+          "ucsc": null
+        },
+        {
+          "name": "34",
+          "length": 3469343,
+          "refseq": "NC_052565.1",
+          "genbank": "CM028515.1",
+          "gcPercent": 57.5,
+          "ucsc": null
+        },
+        {
+          "name": "35",
+          "length": 554126,
+          "refseq": "NC_052566.1",
+          "genbank": "CM028516.1",
+          "gcPercent": 56.5,
+          "ucsc": null
+        },
+        {
+          "name": "36",
+          "length": 358375,
+          "refseq": "NC_052567.1",
+          "genbank": "CM028517.1",
+          "gcPercent": 58.5,
+          "ucsc": null
+        },
+        {
+          "name": "37",
+          "length": 157853,
+          "refseq": "NC_052568.1",
+          "genbank": "CM028518.1",
+          "gcPercent": 55.5,
+          "ucsc": null
+        },
+        {
+          "name": "38",
+          "length": 667312,
+          "refseq": "NC_052569.1",
+          "genbank": "CM028519.1",
+          "gcPercent": 62,
+          "ucsc": null
+        },
+        {
+          "name": "39",
+          "length": 177356,
+          "refseq": "NC_052570.1",
+          "genbank": "CM028520.1",
+          "gcPercent": 63.5,
+          "ucsc": null
+        },
+        {
+          "name": "W",
+          "length": 9109940,
+          "refseq": "NC_052571.1",
+          "genbank": "CM028521.1",
+          "gcPercent": 46.5,
+          "ucsc": null
+        },
+        {
+          "name": "Z",
+          "length": 86044486,
+          "refseq": "NC_052572.1",
+          "genbank": "CM028522.1",
+          "gcPercent": 41.5,
+          "ucsc": null
+        },
+        {
+          "name": "MT",
+          "length": 16784,
+          "refseq": "NC_053523.1",
+          "genbank": "CM028585.1",
+          "gcPercent": 46,
+          "ucsc": null
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "373971",
+          "symbol": "TYR",
+          "description": "tyrosinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010007864"
+          ],
+          "swissProtAccessions": [
+            "P55024"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052532.1",
+          "start": 187752871,
+          "end": 187810203,
+          "orientation": "minus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "395886",
+          "symbol": "MITF",
+          "description": "melanocyte inducing transcription factor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "12",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010022062"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052543.1",
+          "start": 15667695,
+          "end": 15755531,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "427562",
+          "symbol": "MC1R",
+          "description": "melanocortin 1 receptor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "11",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010009790"
+          ],
+          "swissProtAccessions": [
+            "P55167"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052542.1",
+          "start": 18487539,
+          "end": 18488982,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "428009",
+          "symbol": "OCA2",
+          "description": "OCA2 melanosomal transmembrane protein",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010002896"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052532.1",
+          "start": 130732056,
+          "end": 130937048,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "415431",
+          "symbol": "SLC24A5",
+          "description": "solute carrier family 24 member 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "10",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010018219"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052541.1",
+          "start": 10069051,
+          "end": 10085407,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "395943",
+          "symbol": "PAX6",
+          "description": "paired box 6",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010023642"
+          ],
+          "swissProtAccessions": [
+            "P47237"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052536.1",
+          "start": 5398323,
+          "end": 5415898,
+          "orientation": "minus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "373988",
+          "symbol": "TBX5",
+          "description": "T-box 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "15",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010000151"
+          ],
+          "swissProtAccessions": [
+            "Q9PWE8"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052546.1",
+          "start": 12317331,
+          "end": 12358320,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "395615",
+          "symbol": "SHH",
+          "description": "sonic hedgehog",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [
+            "Q91035"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052533.1",
+          "start": 8087761,
+          "end": 8097333,
+          "orientation": "minus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "396313",
+          "symbol": "FGF8",
+          "description": "fibroblast growth factor 8",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010021040"
+          ],
+          "swissProtAccessions": [
+            "Q90722"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052537.1",
+          "start": 23501490,
+          "end": 23509886,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "378783",
+          "symbol": "KIT",
+          "description": "KIT proto-oncogene, receptor tyrosine kinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "4",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010013314"
+          ],
+          "swissProtAccessions": [
+            "Q08156"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052535.1",
+          "start": 64787795,
+          "end": 64839844,
+          "orientation": "minus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "395913",
+          "symbol": "TYRP1",
+          "description": "tyrosinase related protein 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "Z",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010014092"
+          ],
+          "swissProtAccessions": [
+            "O57405"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052572.1",
+          "start": 31227860,
+          "end": 31238589,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "395775",
+          "symbol": "DCT",
+          "description": "dopachrome tautomerase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Gallus gallus",
+          "ensemblGeneIds": [
+            "ENSGALG00010005140"
+          ],
+          "swissProtAccessions": [
+            "O93505"
+          ],
+          "assemblyAccession": "GCF_016699485.2",
+          "sequenceAccession": "NC_052532.1",
+          "start": 146473230,
+          "end": 146498707,
+          "orientation": "plus",
+          "nomenclatureAuthority": "CGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": "gallus_gallus",
+        "assemblyName": "bGalGal1.mat.broiler.GRCg7b",
+        "assemblyAccession": "GCA_016699485.1",
+        "karyotype": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "W",
+          "Z",
+          "MT"
+        ],
+        "retrievedOn": "2027-01-01",
+        "note": "Ensembl assembly may differ from the current NCBI RefSeq reference assembly."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_016699485.2",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_016699485.2/"
+        },
+        {
+          "label": "NCBI Taxonomy 9031",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9031"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "bGalGal1.mat.broiler.GRCg7b"
+    },
+    {
+      "id": "GF-ACAR",
+      "taxonId": 28377,
+      "scientificName": "Anolis carolinensis",
+      "commonName": "green anole",
+      "ensemblSpecies": "anolis_carolinensis",
+      "ncbiCommon": "green anole",
+      "ncbiCommonName": "green anole",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 8504,
+          "name": "Lepidosauria"
+        },
+        "order": {
+          "id": 8509,
+          "name": "Squamata"
+        },
+        "family": {
+          "id": 3843548,
+          "name": "Anolidae"
+        },
+        "genus": {
+          "id": 28376,
+          "name": "Anolis"
+        },
+        "species": {
+          "id": 28377,
+          "name": "Anolis carolinensis"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_035594765.1",
+        "pairedAccession": "GCA_035594765.1",
+        "assemblyName": "rAnoCar3.1.pri",
+        "assemblyLevel": "Chromosome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2024-01-12",
+        "submitter": "Louisiana State University",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "1850740401",
+        "gcPercent": 40.5,
+        "chromosomeCountReported": 8,
+        "annotationName": "GCF_035594765.1-RS_2024_02",
+        "annotationReleaseDate": "2024-02-01",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 27148,
+          "protein_coding": 20447,
+          "non_coding": 6039,
+          "pseudogene": 628,
+          "other": 34
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1",
+          "length": 368751108,
+          "refseq": "NC_085841.1",
+          "genbank": "CM069367.1",
+          "gcPercent": 40.5,
+          "ucsc": null
+        },
+        {
+          "name": "2",
+          "length": 324909582,
+          "refseq": "NC_085842.1",
+          "genbank": "CM069368.1",
+          "gcPercent": 41,
+          "ucsc": null
+        },
+        {
+          "name": "3",
+          "length": 288964324,
+          "refseq": "NC_085843.1",
+          "genbank": "CM069369.1",
+          "gcPercent": 40.5,
+          "ucsc": null
+        },
+        {
+          "name": "4",
+          "length": 256973922,
+          "refseq": "NC_085844.1",
+          "genbank": "CM069370.1",
+          "gcPercent": 40,
+          "ucsc": null
+        },
+        {
+          "name": "5",
+          "length": 207039880,
+          "refseq": "NC_085845.1",
+          "genbank": "CM069371.1",
+          "gcPercent": 40,
+          "ucsc": null
+        },
+        {
+          "name": "6",
+          "length": 120450191,
+          "refseq": "NC_085846.1",
+          "genbank": "CM069372.1",
+          "gcPercent": 40.5,
+          "ucsc": null
+        },
+        {
+          "name": "X",
+          "length": 11084792,
+          "refseq": "NC_085847.1",
+          "genbank": "CM069373.1",
+          "gcPercent": 42.5,
+          "ucsc": null
+        },
+        {
+          "name": "Y",
+          "length": 1317000,
+          "refseq": "NC_085848.1",
+          "genbank": "CM069374.1",
+          "gcPercent": 45,
+          "ucsc": null
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "100552257",
+          "symbol": "tyr",
+          "description": "tyrosinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "3",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000014963"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085843.1",
+          "start": 15959853,
+          "end": 16046436,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100565623",
+          "symbol": "mitf",
+          "description": "melanocyte inducing transcription factor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000036061"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085842.1",
+          "start": 45611230,
+          "end": 45850025,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "134293605",
+          "symbol": "mc1r",
+          "description": "melanocortin 1 receptor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "Un",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NW_026943820.1",
+          "start": 4818476,
+          "end": 4822853,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100564181",
+          "symbol": "oca2",
+          "description": "OCA2 melanosomal transmembrane protein",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "3",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000011098"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085843.1",
+          "start": 109997213,
+          "end": 110276529,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100555301",
+          "symbol": "slc24a5",
+          "description": "solute carrier family 24 member 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "Un",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000004764"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NW_026943822.1",
+          "start": 15886611,
+          "end": 15903228,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100552301",
+          "symbol": "pax6",
+          "description": "paired box 6",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "1",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000002252"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085841.1",
+          "start": 280670365,
+          "end": 280725576,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100555554",
+          "symbol": "tbx5",
+          "description": "T-box transcription factor 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "X",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000005111"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085847.1",
+          "start": 7647121,
+          "end": 7723997,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100557233",
+          "symbol": "shh",
+          "description": "sonic hedgehog signaling molecule",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000037059"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085846.1",
+          "start": 109023272,
+          "end": 109055300,
+          "orientation": "plus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100558885",
+          "symbol": "fgf8",
+          "description": "fibroblast growth factor 8",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "3",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085843.1",
+          "start": 232905312,
+          "end": 232929352,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100551543",
+          "symbol": "kit",
+          "description": "KIT proto-oncogene, receptor tyrosine kinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000009902"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085845.1",
+          "start": 74800167,
+          "end": 74894140,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100556822",
+          "symbol": "tyrp1",
+          "description": "tyrosinase related protein 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000011322"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085842.1",
+          "start": 236825870,
+          "end": 236870200,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "100557746",
+          "symbol": "dct",
+          "description": "dopachrome tautomerase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "3",
+          "taxonomicName": "Anolis carolinensis",
+          "ensemblGeneIds": [
+            "ENSACAG00000002630"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_035594765.1",
+          "sequenceAccession": "NC_085843.1",
+          "start": 138024419,
+          "end": 138058924,
+          "orientation": "minus",
+          "nomenclatureAuthority": null,
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": "anolis_carolinensis",
+        "assemblyName": "AnoCar2.0v2",
+        "assemblyAccession": "GCA_000090745.2",
+        "karyotype": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "a",
+          "b",
+          "c",
+          "d",
+          "f",
+          "g",
+          "h"
+        ],
+        "retrievedOn": "2027-01-01",
+        "note": "Ensembl assembly may differ from the current NCBI RefSeq reference assembly."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_035594765.1",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_035594765.1/"
+        },
+        {
+          "label": "NCBI Taxonomy 28377",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=28377"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "rAnoCar3.1.pri"
+    },
+    {
+      "id": "GF-MMUS",
+      "taxonId": 10090,
+      "scientificName": "Mus musculus",
+      "commonName": "house mouse",
+      "ensemblSpecies": "mus_musculus",
+      "ncbiCommon": "house mouse",
+      "ncbiCommonName": "house mouse",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 40674,
+          "name": "Mammalia"
+        },
+        "order": {
+          "id": 9989,
+          "name": "Rodentia"
+        },
+        "family": {
+          "id": 10066,
+          "name": "Muridae"
+        },
+        "genus": {
+          "id": 10088,
+          "name": "Mus"
+        },
+        "species": {
+          "id": 10090,
+          "name": "Mus musculus"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_000001635.27",
+        "pairedAccession": "GCA_000001635.9",
+        "assemblyName": "GRCm39",
+        "assemblyLevel": "Chromosome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2020-06-24",
+        "submitter": "Genome Reference Consortium",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "2728206152",
+        "gcPercent": 42,
+        "chromosomeCountReported": 21,
+        "annotationName": "GCF_000001635.27-RS_2024_02",
+        "annotationReleaseDate": "2024-02-01",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 50763,
+          "protein_coding": 22198,
+          "non_coding": 17705,
+          "pseudogene": 10363,
+          "other": 497
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1",
+          "length": 195154279,
+          "refseq": "NC_000067.7",
+          "genbank": "CM000994.3",
+          "gcPercent": 41.5,
+          "ucsc": "chr1"
+        },
+        {
+          "name": "2",
+          "length": 181755017,
+          "refseq": "NC_000068.8",
+          "genbank": "CM000995.3",
+          "gcPercent": 42.5,
+          "ucsc": "chr2"
+        },
+        {
+          "name": "3",
+          "length": 159745316,
+          "refseq": "NC_000069.7",
+          "genbank": "CM000996.3",
+          "gcPercent": 40.5,
+          "ucsc": "chr3"
+        },
+        {
+          "name": "4",
+          "length": 156860686,
+          "refseq": "NC_000070.7",
+          "genbank": "CM000997.3",
+          "gcPercent": 42.5,
+          "ucsc": "chr4"
+        },
+        {
+          "name": "5",
+          "length": 151758149,
+          "refseq": "NC_000071.7",
+          "genbank": "CM000998.3",
+          "gcPercent": 42.5,
+          "ucsc": "chr5"
+        },
+        {
+          "name": "6",
+          "length": 149588044,
+          "refseq": "NC_000072.7",
+          "genbank": "CM000999.3",
+          "gcPercent": 41.5,
+          "ucsc": "chr6"
+        },
+        {
+          "name": "7",
+          "length": 144995196,
+          "refseq": "NC_000073.7",
+          "genbank": "CM001000.3",
+          "gcPercent": 43,
+          "ucsc": "chr7"
+        },
+        {
+          "name": "8",
+          "length": 130127694,
+          "refseq": "NC_000074.7",
+          "genbank": "CM001001.3",
+          "gcPercent": 42.5,
+          "ucsc": "chr8"
+        },
+        {
+          "name": "9",
+          "length": 124359700,
+          "refseq": "NC_000075.7",
+          "genbank": "CM001002.3",
+          "gcPercent": 43,
+          "ucsc": "chr9"
+        },
+        {
+          "name": "10",
+          "length": 130530862,
+          "refseq": "NC_000076.7",
+          "genbank": "CM001003.3",
+          "gcPercent": 41.5,
+          "ucsc": "chr10"
+        },
+        {
+          "name": "11",
+          "length": 121973369,
+          "refseq": "NC_000077.7",
+          "genbank": "CM001004.3",
+          "gcPercent": 44,
+          "ucsc": "chr11"
+        },
+        {
+          "name": "12",
+          "length": 120092757,
+          "refseq": "NC_000078.7",
+          "genbank": "CM001005.3",
+          "gcPercent": 42,
+          "ucsc": "chr12"
+        },
+        {
+          "name": "13",
+          "length": 120883175,
+          "refseq": "NC_000079.7",
+          "genbank": "CM001006.3",
+          "gcPercent": 41.5,
+          "ucsc": "chr13"
+        },
+        {
+          "name": "14",
+          "length": 125139656,
+          "refseq": "NC_000080.7",
+          "genbank": "CM001007.3",
+          "gcPercent": 41,
+          "ucsc": "chr14"
+        },
+        {
+          "name": "15",
+          "length": 104073951,
+          "refseq": "NC_000081.7",
+          "genbank": "CM001008.3",
+          "gcPercent": 42,
+          "ucsc": "chr15"
+        },
+        {
+          "name": "16",
+          "length": 98008968,
+          "refseq": "NC_000082.7",
+          "genbank": "CM001009.3",
+          "gcPercent": 41,
+          "ucsc": "chr16"
+        },
+        {
+          "name": "17",
+          "length": 95294699,
+          "refseq": "NC_000083.7",
+          "genbank": "CM001010.3",
+          "gcPercent": 42.5,
+          "ucsc": "chr17"
+        },
+        {
+          "name": "18",
+          "length": 90720763,
+          "refseq": "NC_000084.7",
+          "genbank": "CM001011.3",
+          "gcPercent": 41.5,
+          "ucsc": "chr18"
+        },
+        {
+          "name": "19",
+          "length": 61420004,
+          "refseq": "NC_000085.7",
+          "genbank": "CM001012.3",
+          "gcPercent": 43,
+          "ucsc": "chr19"
+        },
+        {
+          "name": "X",
+          "length": 169476592,
+          "refseq": "NC_000086.8",
+          "genbank": "CM001013.3",
+          "gcPercent": 39.5,
+          "ucsc": "chrX"
+        },
+        {
+          "name": "Y",
+          "length": 91455967,
+          "refseq": "NC_000087.8",
+          "genbank": "CM001014.3",
+          "gcPercent": 39,
+          "ucsc": "chrY"
+        },
+        {
+          "name": "MT",
+          "length": 16299,
+          "refseq": "NC_005089.1",
+          "genbank": "AY172335.1",
+          "gcPercent": 36.5,
+          "ucsc": "chrM"
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "22173",
+          "symbol": "Tyr",
+          "description": "tyrosinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000004651"
+          ],
+          "swissProtAccessions": [
+            "P11344"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000073.7",
+          "start": 87073979,
+          "end": 87142637,
+          "orientation": "minus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "17342",
+          "symbol": "Mitf",
+          "description": "melanogenesis associated transcription factor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000035158"
+          ],
+          "swissProtAccessions": [
+            "Q08874"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000072.7",
+          "start": 97783966,
+          "end": 97998321,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "17199",
+          "symbol": "Mc1r",
+          "description": "melanocortin 1 receptor",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "8",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000074037"
+          ],
+          "swissProtAccessions": [
+            "Q01727"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000074.7",
+          "start": 124133839,
+          "end": 124137483,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "18431",
+          "symbol": "Oca2",
+          "description": "oculocutaneous albinism II",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000030450"
+          ],
+          "swissProtAccessions": [
+            "Q62052"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000073.7",
+          "start": 55889341,
+          "end": 56186266,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "317750",
+          "symbol": "Slc24a5",
+          "description": "solute carrier family 24, member 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000035183"
+          ],
+          "swissProtAccessions": [
+            "Q8C261"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000068.8",
+          "start": 124910076,
+          "end": 124930316,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "18508",
+          "symbol": "Pax6",
+          "description": "paired box 6",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "2",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000027168"
+          ],
+          "swissProtAccessions": [
+            "P63015"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000068.8",
+          "start": 105499241,
+          "end": 105528755,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "21388",
+          "symbol": "Tbx5",
+          "description": "T-box 5",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000018263"
+          ],
+          "swissProtAccessions": [
+            "P70326"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000071.7",
+          "start": 119934581,
+          "end": 120023285,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "20423",
+          "symbol": "Shh",
+          "description": "sonic hedgehog signaling molecule",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000002633"
+          ],
+          "swissProtAccessions": [
+            "Q62226"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000071.7",
+          "start": 28661838,
+          "end": 28672099,
+          "orientation": "minus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "14179",
+          "symbol": "Fgf8",
+          "description": "fibroblast growth factor 8",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "19",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000025219"
+          ],
+          "swissProtAccessions": [
+            "P37237"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000085.7",
+          "start": 45724930,
+          "end": 45731380,
+          "orientation": "minus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "16590",
+          "symbol": "Kit",
+          "description": "Kit proto-oncogene receptor tyrosine kinase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "5",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000005672"
+          ],
+          "swissProtAccessions": [
+            "P05532"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000071.7",
+          "start": 75735647,
+          "end": 75817382,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "22178",
+          "symbol": "Tyrp1",
+          "description": "tyrosinase-related protein 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "4",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000005994"
+          ],
+          "swissProtAccessions": [
+            "P07147"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000070.7",
+          "start": 80752360,
+          "end": 80769973,
+          "orientation": "plus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "13190",
+          "symbol": "Dct",
+          "description": "dopachrome tautomerase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "14",
+          "taxonomicName": "Mus musculus",
+          "ensemblGeneIds": [
+            "ENSMUSG00000022129"
+          ],
+          "swissProtAccessions": [
+            "P29812"
+          ],
+          "assemblyAccession": "GCF_000001635.27",
+          "sequenceAccession": "NC_000080.7",
+          "start": 118250202,
+          "end": 118289658,
+          "orientation": "minus",
+          "nomenclatureAuthority": "MGI",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": "mus_musculus",
+        "assemblyName": "GRCm39",
+        "assemblyAccession": "GCA_000001635.9",
+        "karyotype": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "X",
+          "Y",
+          "MT"
+        ],
+        "retrievedOn": "2027-01-01",
+        "note": "Ensembl assembly may differ from the current NCBI RefSeq reference assembly."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_000001635.27",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001635.27/"
+        },
+        {
+          "label": "NCBI Taxonomy 10090",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=10090"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "GRCm39"
+    }
+  ]
+}
