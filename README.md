@@ -29,6 +29,8 @@ Genesis Research Copilot is documented in [`docs/RESEARCH-COPILOT.md`](docs/RESE
 
 The only secret the owner must supply for AI calls is the server-side environment variable `PPQ_API_KEY`. Also set `COPILOT_ADMIN_EMAILS` so only authorised accounts can use the shared PPQ balance. Never put the API key in frontend code or Git.
 
+Independent Vercel hosting is documented in [`docs/VERCEL-DEPLOYMENT.md`](docs/VERCEL-DEPLOYMENT.md). The Vercel project needs `DATABASE_URL` and `SESSION_SECRET` in addition to the Copilot variables.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

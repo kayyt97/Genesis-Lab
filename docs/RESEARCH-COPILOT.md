@@ -4,7 +4,7 @@ Genesis Research Copilot is an AI-assisted study-design and interpretation layer
 
 ## Required server configuration
 
-The production frontend is static and talks to `/api/` on the same host. Configure these on the backend (JRE protected environment):
+The production frontend talks to `/api/` on the same host. On the independent Vercel deployment this is served by the serverless adapter documented in [`VERCEL-DEPLOYMENT.md`](VERCEL-DEPLOYMENT.md). Configure these on the backend host:
 
 | Variable | Purpose |
 |----------|---------|
@@ -17,7 +17,7 @@ The production frontend is static and talks to `/api/` on the same host. Configu
 | `COPILOT_DAILY_LIMIT_USD` | Default local daily cap (`1`) |
 | `COPILOT_MONTHLY_LIMIT_USD` | Default local monthly cap (`10`) |
 
-If `PPQ_API_KEY` is already present in the protected server environment, reuse it. Do not commit `.env` files.
+If `PPQ_API_KEY` is already present in the protected server environment, reuse it. Do not commit `.env` files. Do not depend on JRECO for the Vercel deployment.
 
 After deploying backend code, apply migrations:
 

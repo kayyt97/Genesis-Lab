@@ -20,6 +20,7 @@ export function healthRouter(pool: DbPool): Router {
         status,
         service: 'genesis-backend',
         database,
+        runtime: process.env.VERCEL === '1' ? 'vercel-serverless' : 'node',
       });
     } catch (err) {
       next(err);
