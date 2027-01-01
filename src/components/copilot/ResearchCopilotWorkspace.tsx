@@ -25,6 +25,9 @@ import {
 import { detectResearchArea } from '../../services/researchAreaDetect';
 import { runApprovedCopilotSimulation } from '../../services/copilotSimulation';
 import { assessSimulationCompatibility, validateStudyDesign } from '../../services/copilotStudyValidation';
+import { buildCatalogueContext } from '../../services/copilotCatalogue';
+import { enrichCopilotStudy } from '../../services/copilotFoundryEnrichment';
+import { FoundryParameterEditor } from './FoundryParameterEditor';
 import {
   RESEARCH_AREA_LABELS,
   type CopilotModelRole,
@@ -111,9 +114,10 @@ export function ResearchCopilotWorkspace({ compact = false }: { compact?: boolea
           }
         : null,
       genomeUploadPresent: Boolean(state.genomeUpload),
-      note: 'Uploaded genomic variants are not transmitted to the Copilot.',
+      catalogueContext: buildCatalogueContext(objective),
+      note: 'Uploaded genomic variants are not transmitted to the Copilot. Catalogue context contains metadata only, not genome sequences.',
     }),
-    [location.pathname, project, state.activeSimulation, state.controlSimulation, state.activeExperimentSetup, state.genomeUpload],
+    [location.pathname, project, state.activeSimulation, state.controlSimulation, state.activeExperimentSetup, state.genomeUpload, objective],
   );
 
   const refreshStatus = async () => {
@@ -179,7 +183,7 @@ export function ResearchCopilotWorkspace({ compact = false }: { compact?: boolea
         approveExpensive,
         signal: controller.signal,
       });
-      setStudy(result.study);
+      setStudy(enrichCopilotStudy(result.study, objective));
       setAccepted(false);
       await refreshStatus();
     } catch (err) {
@@ -405,16 +409,18 @@ export function ResearchCopilotWorkspace({ compact = false }: { compact?: boolea
               })}
             />
           </label>
-          <label>
-            Organism ID
-            <input
-              value={study.simulationPlan.organismId ?? ''}
-              onChange={(e) => setStudy({
-                ...study,
-                simulationPlan: { ...study.simulationPlan, organismId: e.target.value || null },
-              })}
-            />
-          </label>
+          <FoundryParameterEditor
+            study={study}
+            onChange={(next) => {
+              setStudy(next);
+              setAccepted(false);
+            }}
+            onRevalidate={() => {
+              setStudy(enrichCopilotStudy(study, objective || `${study.researchTitle} ${study.researchQuestion}`));
+              setAccepted(false);
+              setError('');
+            }}
+          />
           {study.simulationPlan.experimentalEnvironment && (
             <div className="copilot-grid">
               <label>Experimental pH<input type="number" step="0.1" value={study.simulationPlan.experimentalEnvironment.ph} onChange={(e) => setStudy({

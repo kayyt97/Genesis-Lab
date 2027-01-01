@@ -1,6 +1,13 @@
 import { organismIndex } from '../catalogue/index';
 import { defaultEnvironment } from '../data/demoData';
+import { getReferenceOrganism } from '../genomeFoundry/data/library';
 import { assertSimulationAllowed } from './organismSimulationProfile';
+import {
+  geneExistsInFoundryCatalogue,
+  isSupportedAnnotationKind,
+  resolveFoundryOrganismId,
+  resolveVirtualLabOrganismId,
+} from './copilotCatalogue';
 import type { CopilotSimulationPlan, CopilotStudyDesign } from '../types/copilot';
 import type { EnvironmentConditions } from '../types';
 
@@ -46,13 +53,14 @@ export function assessSimulationCompatibility(plan: CopilotSimulationPlan): {
   if (plan.engine === 'virtual-lab' || plan.engine === 'combined') {
     if (!plan.organismId) {
       reasons.push('Virtual Lab requires a catalogue organism identifier.');
+    } else if (!resolveVirtualLabOrganismId(plan.organismId) || !organismIndex.getById(plan.organismId)) {
+      reasons.push(`Unknown Virtual Lab organism ${plan.organismId}. Genome Foundry GF- identifiers cannot be used as Virtual Lab models.`);
+      unsupported.push(`organismId ${plan.organismId}`);
     } else {
       const allowed = assertSimulationAllowed(plan.organismId);
       if (!allowed.ok) {
         reasons.push(allowed.reason);
         unsupported.push(`organismId ${plan.organismId}`);
-      } else if (!organismIndex.getById(plan.organismId)) {
-        reasons.push(`Unknown organism ${plan.organismId}.`);
       }
     }
     if (plan.experimentalEnvironment && !isEnvironment(plan.experimentalEnvironment)) {
@@ -64,8 +72,21 @@ export function assessSimulationCompatibility(plan: CopilotSimulationPlan): {
   }
 
   if (plan.engine === 'genome-foundry' || plan.engine === 'combined') {
-    if (!plan.foundry?.annotations?.length) {
-      reasons.push('Genome Foundry simulation requires at least one hypothetical annotation.');
+    const foundryId = plan.foundry?.organismId ?? '';
+    if (!foundryId || !resolveFoundryOrganismId(foundryId) || !getReferenceOrganism(foundryId)) {
+      reasons.push('Genome Foundry requires a valid reference-genome identifier such as GF-HSAP.');
+    }
+    const annotations = plan.foundry?.annotations ?? [];
+    if (!annotations.length) {
+      reasons.push('Genome Foundry simulation requires at least one valid hypothetical annotation. No annotation was invented to enable execution.');
+    }
+    for (const annotation of annotations) {
+      if (!foundryId || !geneExistsInFoundryCatalogue(foundryId, annotation.symbol)) {
+        reasons.push(`Gene ${annotation.symbol} is not in the selected Genome Foundry catalogue.`);
+      }
+      if (!isSupportedAnnotationKind(annotation.kind)) {
+        reasons.push(`Annotation type ${annotation.kind} is not supported.`);
+      }
     }
   }
 

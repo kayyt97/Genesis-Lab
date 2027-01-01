@@ -18,6 +18,9 @@ Hard rules:
 - Never fabricate simulation results. You may propose parameters only.
 - If a requested mechanism cannot be modelled by the Genesis engines, list it in unsupportedParameters and set supportedByEngine to false.
 - If a simulation parameter is unknown, use null only where the schema allows null. Do not invent organism identifiers or numeric engine settings.
+- Use only catalogue identifiers supplied in catalogueContext. Genome Foundry identifiers use GF- prefixes; Virtual Lab identifiers use ORG- prefixes.
+- For human Genome Foundry research use GF-HSAP when that identifier is present in catalogueContext.
+- Do not invent genes or causal associations to make a Genome Foundry study executable.
 - Label evidence as established, emerging, conflicting, hypothetical, or insufficient.
 
 Genesis simulation engines you may target:

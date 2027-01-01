@@ -39,6 +39,10 @@ export interface CopilotSimulationPlan {
       symbol: string;
       kind: HypotheticalChangeKind | string;
       note: string;
+      evidenceClassification?: EvidenceLabel;
+      rationale?: string;
+      functionalConsequences?: string;
+      uncertainties?: string;
     }>;
   } | null;
   unsupportedParameters: string[];
