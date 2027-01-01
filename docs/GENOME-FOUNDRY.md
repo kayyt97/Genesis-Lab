@@ -48,6 +48,14 @@ Chromosome tables come from NCBI sequence reports. Seed genes come from the NCBI
 
 Ensembl assemblies can differ from the current NCBI reference. At retrieval, Ensembl still reported GRCz11 for zebrafish and AnoCar2.0v2 for green anole. Axolotl was not available through Ensembl REST. The UI labels these differences.
 
+## Disease investigation workstation
+
+The human Disease tab includes an expandable catalogue covering ear and neurological, respiratory and allergic, autoimmune, and genetic or developmental conditions. Additional conditions can be retrieved from MONDO, HPO, GWAS Catalog, Reactome, Orphanet and PubMed when those services respond.
+
+Each condition records whether genes are established causes, susceptibility factors, statistical associations or unconfirmed hypotheses. Conditions with unknown or complex origins are not assigned an invented causative gene.
+
+The mechanism map links gene, protein, pathway, organ and manifestation. Hypothetical interventions remain simulation annotations. Outcome categories are qualitative. Environmental variables such as allergen exposure are stored separately from genetic annotations.
+
 ## Human disease genetics
 
 Selecting *Homo sapiens* enables an educational Human Disease Genetics mode. Users can search by condition, gene symbol, chromosome, variant or NCBI Gene ID.

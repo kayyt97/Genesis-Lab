@@ -22,7 +22,8 @@ import {
 import { buildFoundryReport, reportToPlainText } from '../genomeFoundry/services/reportExport';
 import { buildPdfDocument } from '../genomeFoundry/services/pdfExport';
 import { searchHumanDisease } from '../genomeFoundry/services/diseaseExplorer';
-import { HUMAN_DISEASE_CASES } from '../genomeFoundry/data/humanDiseases';
+import { listCatalogueCases, investigationFor } from '../genomeFoundry/data/diseaseCatalogue';
+import { modelInterventionOutcome, DEFAULT_ENVIRONMENT } from '../genomeFoundry/services/interventionModel';
 import type { FoundryExperiment } from '../genomeFoundry/types';
 
 const memoryStore = new Map<string, string>();
@@ -244,7 +245,7 @@ describe('Genome Foundry persistence and reports', () => {
 
 describe('Genome Foundry human disease genetics', () => {
   test('case library distinguishes disease classes and includes the requested conditions', () => {
-    const names = HUMAN_DISEASE_CASES.map((item) => item.name);
+    const names = listCatalogueCases().map((item) => item.name);
     expect(names).toContain('Cystic fibrosis');
     expect(names).toContain('Sickle cell disease');
     expect(names).toContain('Phenylketonuria');
@@ -252,9 +253,16 @@ describe('Genome Foundry human disease genetics', () => {
     expect(names).toContain('Duchenne muscular dystrophy');
     expect(names).toContain('Hereditary cancer susceptibility');
     expect(names).toContain('Russell-Silver syndrome');
-    expect(HUMAN_DISEASE_CASES.some((item) => item.diseaseClass === 'imprinting')).toBe(true);
-    expect(HUMAN_DISEASE_CASES.some((item) => item.diseaseClass === 'polygenic')).toBe(true);
-    expect(HUMAN_DISEASE_CASES.some((item) => item.diseaseClass === 'chromosomal')).toBe(true);
+    expect(listCatalogueCases().some((item) => item.diseaseClass === 'imprinting')).toBe(true);
+    expect(listCatalogueCases().some((item) => item.diseaseClass === 'polygenic')).toBe(true);
+    expect(listCatalogueCases().some((item) => item.diseaseClass === 'chromosomal')).toBe(true);
+    expect(names).toContain("Ménière's disease");
+    expect(names).toContain('Asthma');
+    expect(names).toContain('Rheumatoid arthritis');
+    expect(names).toContain('Marfan syndrome');
+    const meniere = listCatalogueCases().find((item) => item.id === 'case-meniere')!;
+    expect(investigationFor(meniere).causativeGenes).toHaveLength(0);
+    expect(investigationFor(meniere).originClass).toBe('unresolved');
   });
 
   test('disease search resolves cystic fibrosis and HTT without substituting SLC6A4', async () => {
@@ -331,5 +339,27 @@ describe('Genome Foundry human disease genetics', () => {
     expect(text).toContain('CFTR');
     expect(text.toLowerCase()).not.toContain('prescribe');
     expect(text.toLowerCase()).not.toContain('guide rna');
+  });
+
+  test('loss-of-function hypotheses are potentially disruptive and do not claim disease elimination', () => {
+    const asthma = listCatalogueCases().find((item) => item.id === 'case-asthma')!;
+    const outcome = modelInterventionOutcome(
+      asthma,
+      [{
+        id: 'ANN-1',
+        organismId: 'GF-HSAP',
+        geneId: '94103',
+        symbol: 'ORMDL3',
+        chromosome: '17',
+        kind: 'loss-of-function-hypothesis',
+        note: 'abstract',
+        createdAt: '2027-01-01T00:00:00.000Z',
+        layer: 'simulated-experimental-annotation',
+      }],
+      DEFAULT_ENVIRONMENT.map((item) => item.id === 'env-allergen' ? { ...item, active: true } : item),
+    );
+    expect(outcome.category).toBe('potentially-disruptive');
+    expect(outcome.possibleDisruption.join(' ')).toContain('not assumed to eliminate disease');
+    expect(outcome.unknownInteractions.join(' ')).toContain('not as a genetic mutation');
   });
 });
