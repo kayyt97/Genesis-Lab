@@ -38,9 +38,42 @@ export type HypotheticalChangeKind =
 
 export type DiseaseClass =
   | 'single-gene'
+  | 'monogenic'
   | 'polygenic'
+  | 'multifactorial'
+  | 'epigenetic'
   | 'chromosomal'
-  | 'imprinting';
+  | 'imprinting'
+  | 'acquired'
+  | 'unresolved';
+
+export type GeneRoleInDisease =
+  | 'initiation'
+  | 'progression'
+  | 'susceptibility'
+  | 'symptom-manifestation'
+  | 'protective'
+  | 'association-only';
+
+export type EvidenceRelation =
+  | 'established-causation'
+  | 'statistical-association'
+  | 'unconfirmed-hypothesis';
+
+export type InterventionOutcomeCategory =
+  | 'documented-biological-evidence'
+  | 'theoretically-plausible-but-unvalidated'
+  | 'insufficient-evidence'
+  | 'conflicting-evidence'
+  | 'potentially-disruptive'
+  | 'unknown-outcome';
+
+export interface EnvironmentalFactor {
+  id: string;
+  label: string;
+  category: 'temperature' | 'allergen' | 'inflammation' | 'other';
+  active: boolean;
+}
 
 export type DiseaseSearchField = 'condition' | 'gene' | 'chromosome' | 'variant' | 'gene-id';
 
@@ -269,6 +302,7 @@ export interface FoundryExperiment {
   selectedConditionId?: string | null;
   diseaseSearchQuery?: string;
   researchQuestions?: string[];
+  environmentalFactors?: EnvironmentalFactor[];
 }
 
 export type ViewingAngle = 'lateral' | 'dorsal' | 'ventral';

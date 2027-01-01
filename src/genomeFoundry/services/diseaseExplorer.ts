@@ -1,11 +1,11 @@
 import {
   CLINICAL_DISCLAIMER,
   CLINVAR_SNAPSHOT,
-  HUMAN_DISEASE_CASES,
   getClinGenGene,
   type ClinVarSnapshotRecord,
   type DiseaseCaseStudy,
 } from '../data/humanDiseases';
+import { listCatalogueCases } from '../data/diseaseCatalogue';
 import type { DataMode, DiseaseSearchField, GeneRecord, OrganismRecord, PlausibilityCategory } from '../types';
 import { readCache, writeCache } from './cacheStore';
 import { fetchJson } from './httpClient';
@@ -132,7 +132,7 @@ export async function searchHumanDisease(options: {
   dataMode: DataMode;
 }): Promise<DiseaseSearchHit> {
   const query = options.query.trim();
-  const cases = HUMAN_DISEASE_CASES.filter((study) => matchesCase(study, options.field, query));
+  const cases = listCatalogueCases().filter((study) => matchesCase(study, options.field, query));
   const notes = [CLINICAL_DISCLAIMER];
   const genes: GeneRecord[] = [];
   const symbols = new Set<string>();
@@ -216,5 +216,5 @@ export async function searchHumanDisease(options: {
 }
 
 export function listDiseaseCases(): DiseaseCaseStudy[] {
-  return HUMAN_DISEASE_CASES;
+  return listCatalogueCases();
 }

@@ -4,6 +4,8 @@ import { Button } from '../components/ui/Button';
 import { AboutThisTool } from '../components/ui/AboutThisTool';
 import { OrganismPreview, Model3DSlot } from '../components/genomeFoundry/OrganismPreview';
 import { HumanPathwayView } from '../components/genomeFoundry/HumanPathwayView';
+import { DiseaseMechanismMap } from '../components/genomeFoundry/DiseaseMechanismMap';
+import { InterventionComparison } from '../components/genomeFoundry/InterventionComparison';
 import { COMPLEXITY_LABELS, PHENOTYPE_TRAITS, TRAIT_CATEGORY_LABELS } from '../genomeFoundry/data/traits';
 import { getSpeciesObservation } from '../genomeFoundry/data/speciesNotes';
 import { SNAPSHOT_RETRIEVED_ON, SNAPSHOT_VERSION } from '../genomeFoundry/data/library';
@@ -36,7 +38,11 @@ import {
 } from '../genomeFoundry/services/experimentPersistence';
 import { buildFoundryReport, exportFoundryReportJson, exportFoundryReportPdf } from '../genomeFoundry/services/reportExport';
 import { listDiseaseCases, searchHumanDisease, type DiseaseSearchHit } from '../genomeFoundry/services/diseaseExplorer';
-import { CLINICAL_DISCLAIMER, DISEASE_CLASS_LABELS, getDiseaseCase } from '../genomeFoundry/data/humanDiseases';
+import { CLINICAL_DISCLAIMER, DISEASE_CLASS_LABELS } from '../genomeFoundry/data/humanDiseases';
+import { getCatalogueCase, investigationFor } from '../genomeFoundry/data/diseaseCatalogue';
+import { retrievePublicDiseaseEvidence, type RetrievedSourceRecord } from '../genomeFoundry/services/publicDiseaseSources';
+import { DEFAULT_ENVIRONMENT } from '../genomeFoundry/services/interventionModel';
+import type { EnvironmentalFactor } from '../genomeFoundry/types';
 import type {
   AnalysisBundle,
   DiseaseSearchField,
@@ -115,8 +121,11 @@ export function GenomeFoundryPage() {
   const [diseaseHit, setDiseaseHit] = useState<DiseaseSearchHit | null>(null);
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
   const [compareExperimentId, setCompareExperimentId] = useState('');
+  const [environment, setEnvironment] = useState<EnvironmentalFactor[]>(DEFAULT_ENVIRONMENT);
+  const [publicEvidence, setPublicEvidence] = useState<RetrievedSourceRecord[]>([]);
+  const [catalogueFilter, setCatalogueFilter] = useState('');
   const isHuman = baseId === 'GF-HSAP';
-  const selectedCase = selectedCaseId ? getDiseaseCase(selectedCaseId) ?? null : diseaseHit?.caseStudy ?? null;
+  const selectedCase = selectedCaseId ? getCatalogueCase(selectedCaseId) ?? null : diseaseHit?.caseStudy ?? null;
   const activeChangeKinds = isHuman ? HUMAN_CHANGE_KINDS : CHANGE_KINDS;
 
   const filteredOrganisms = useMemo(() => getLibraryOrganisms(query), [query]);
@@ -286,6 +295,7 @@ export function GenomeFoundryPage() {
       selectedConditionId: isHuman ? selectedCase?.id ?? null : null,
       diseaseSearchQuery: isHuman ? diseaseQuery : undefined,
       researchQuestions: isHuman ? selectedCase?.researchQuestions ?? [] : undefined,
+      environmentalFactors: isHuman ? environment : undefined,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
       version: existing?.version ?? 1,
@@ -312,6 +322,7 @@ export function GenomeFoundryPage() {
     setNotes(experiment.researchNotes);
     setSelectedCaseId(experiment.selectedConditionId ?? null);
     setDiseaseQuery(experiment.diseaseSearchQuery ?? '');
+    setEnvironment(experiment.environmentalFactors ?? DEFAULT_ENVIRONMENT);
     setAngle(experiment.visualPreview.viewingAngle);
     setSimulation({
       organismId: experiment.baseOrganismId,
@@ -587,8 +598,13 @@ export function GenomeFoundryPage() {
                   });
                 }}>Search disease evidence</Button>
               </div>
+              <label className="gf-label" htmlFor="gf-catalogue-filter">Filter catalogue</label>
+              <input id="gf-catalogue-filter" value={catalogueFilter} onChange={(event) => setCatalogueFilter(event.target.value)} placeholder="Filter by condition name or group" />
               <div className="gf-case-list">
-                {listDiseaseCases().map((study) => (
+                {listDiseaseCases().filter((study) => {
+                  const hay = `${study.name} ${study.aliases.join(' ')} ${investigationFor(study).group}`.toLowerCase();
+                  return !catalogueFilter.trim() || hay.includes(catalogueFilter.trim().toLowerCase());
+                }).map((study) => (
                   <button key={study.id} type="button" className={selectedCase?.id === study.id ? 'active' : ''} onClick={() => setSelectedCaseId(study.id)}>
                     <strong>{study.name}</strong>
                     <span>{DISEASE_CLASS_LABELS[study.diseaseClass]}</span>
@@ -606,8 +622,29 @@ export function GenomeFoundryPage() {
                   <p><strong>Documented mechanism.</strong> {selectedCase.mechanism}</p>
                   <p><strong>Pathway.</strong> {selectedCase.pathway}</p>
                   <p className="text-muted">{selectedCase.evidenceNote}</p>
+                  <p><strong>Origin class.</strong> {investigationFor(selectedCase).originClass}</p>
+                  <p><strong>Causative genes.</strong> {investigationFor(selectedCase).causativeGenes.map((gene) => `${gene.symbol} (${gene.relation})`).join(', ') || 'None established'}</p>
+                  <p><strong>Susceptibility or association genes.</strong> {investigationFor(selectedCase).susceptibilityGenes.map((gene) => `${gene.symbol} (${gene.relation})`).join(', ') || 'None listed'}</p>
+                  <p><strong>Immune involvement.</strong> {investigationFor(selectedCase).immuneInvolvement.join(' ') || 'Not specifically catalogued'}</p>
+                  <p><strong>Environmental triggers.</strong> {investigationFor(selectedCase).environmentalTriggers.join(', ') || 'None catalogued as established triggers'}</p>
                   <ul>{selectedCase.references.map((ref) => <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.label}</a></li>)}</ul>
+                  <Button size="sm" variant="secondary" onClick={() => {
+                    void retrievePublicDiseaseEvidence(selectedCase.name, status.mode).then(setPublicEvidence);
+                  }}>Retrieve public database records</Button>
                 </article>
+              )}
+              {publicEvidence.length > 0 && (
+                <div>
+                  <h3>Public database records</h3>
+                  {publicEvidence.map((record) => (
+                    <article key={`${record.database}-${record.identifier}`} className="gf-finding">
+                      <strong>{record.database}: {record.title}</strong>
+                      <p>{record.identifier} · retrieved {record.retrievedOn} · {record.databaseVersion}</p>
+                      <p className="text-muted">{record.summary}</p>
+                      <a href={record.url} target="_blank" rel="noreferrer">Source record</a>
+                    </article>
+                  ))}
+                </div>
               )}
               {diseaseHit && (
                 <div>
@@ -628,6 +665,22 @@ export function GenomeFoundryPage() {
                 </div>
               )}
               <HumanPathwayView study={selectedCase} annotations={simulation.annotations} />
+              {selectedCase && <DiseaseMechanismMap study={selectedCase} />}
+              <fieldset className="gf-trait-group">
+                <legend>Environmental variables</legend>
+                <p className="text-muted">These are physiological or exposure factors, not genetic mutations.</p>
+                {environment.map((factor) => (
+                  <label key={factor.id} className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={factor.active}
+                      onChange={(event) => setEnvironment((current) => current.map((item) => item.id === factor.id ? { ...item, active: event.target.checked } : item))}
+                    />
+                    {factor.label}
+                  </label>
+                ))}
+              </fieldset>
+              {selectedCase && <InterventionComparison study={selectedCase} annotations={simulation.annotations} environment={environment} />}
             </div>
           )}
 
@@ -660,7 +713,7 @@ export function GenomeFoundryPage() {
                     return (
                       <div className="gf-compare-grid">
                         <p>Current: {experimentName}; condition {selectedCase?.name ?? 'none'}; annotations {simulation.annotations.length}</p>
-                        <p>Saved: {other.name}; condition {other.selectedConditionId ? getDiseaseCase(other.selectedConditionId)?.name ?? other.selectedConditionId : 'none'}; annotations {other.hypotheticalModifications.length}</p>
+                        <p>Saved: {other.name}; condition {other.selectedConditionId ? getCatalogueCase(other.selectedConditionId)?.name ?? other.selectedConditionId : 'none'}; annotations {other.hypotheticalModifications.length}</p>
                       </div>
                     );
                   })()}

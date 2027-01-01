@@ -1,5 +1,5 @@
 import { getTrait } from '../data/traits';
-import { getDiseaseCase } from '../data/humanDiseases';
+import { getCatalogueCase } from '../data/diseaseCatalogue';
 import type { AnalysisBundle, FoundryExperiment, OrganismRecord, SelectedTrait } from '../types';
 import { buildPdfDocument, downloadBlob } from './pdfExport';
 
@@ -86,7 +86,7 @@ export function buildFoundryReport(options: {
         }
       : undefined,
     humanDiseaseGenetics: (() => {
-      const study = options.experiment?.selectedConditionId ? getDiseaseCase(options.experiment.selectedConditionId) : undefined;
+      const study = options.experiment?.selectedConditionId ? getCatalogueCase(options.experiment.selectedConditionId) : undefined;
       if (!study) return undefined;
       return {
         condition: study.name,

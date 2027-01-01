@@ -52,9 +52,14 @@ export const CLINICAL_DISCLAIMER =
 
 export const DISEASE_CLASS_LABELS: Record<DiseaseClass, string> = {
   'single-gene': 'Single-gene disorder',
-  polygenic: 'Polygenic or multifactorial condition',
+  monogenic: 'Monogenic disorder',
+  polygenic: 'Polygenic condition',
+  multifactorial: 'Multifactorial condition',
+  epigenetic: 'Epigenetic disorder',
   chromosomal: 'Chromosomal abnormality',
   imprinting: 'Imprinting or epigenetic disorder',
+  acquired: 'Acquired condition',
+  unresolved: 'Currently unresolved origin',
 };
 
 export const HUMAN_DISEASE_CASES: DiseaseCaseStudy[] = [
