@@ -13,6 +13,7 @@ const STORAGE_KEYS = [
   'genesis-lab-state-v3',
   THERAPEUTIC_DESIGNS_STORAGE_KEY,
   'genesis-genome-foundry-experiments-v1',
+  'genesis-research-copilot-studies-v1',
 ];
 
 export function SettingsPage() {
@@ -170,6 +171,7 @@ export function SettingsPage() {
             <dt>Simulation Engine</dt><dd>Prototype v1.0 (Educational Model)</dd>
             <dt>Storage</dt><dd>Local-first (browser localStorage)</dd>
             <dt>Genomic processing</dt><dd>Local-only — no external transmission</dd>
+            <dt>Research Copilot</dt><dd>Server-side PPQ proxy; API key never stored in the browser</dd>
           </dl>
           <p className="text-muted">Educational simulation software — not for clinical diagnosis or wet-lab protocols. See COPYRIGHT.md and LICENSE.md in the project root.</p>
         </Card>

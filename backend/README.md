@@ -37,7 +37,17 @@ NODE_ENV=
 ALLOWED_ORIGIN=
 COOKIE_SECURE=
 SESSION_TTL_DAYS=
+PPQ_API_KEY=
+PPQ_BASE_URL=
+PPQ_RESEARCH_MODEL=
+PPQ_ECONOMICAL_MODEL=
+COPILOT_ADMIN_EMAILS=
+COPILOT_ALLOWED_EMAILS=
+COPILOT_DAILY_LIMIT_USD=
+COPILOT_MONTHLY_LIMIT_USD=
 ```
+
+`PPQ_API_KEY` is required only for Research Copilot AI calls. Keep it on the server.
 
 Local development: copy `.env.example` to `.env` and fill in values for your machine. Do not commit `.env`.
 
@@ -78,6 +88,8 @@ bun run migrate
 
 Phase 1 creates: `users`, `sessions`, `user_profiles`, `user_settings`, `projects`, `experiments`, `hypotheses`, `results`, `research_notes`, plus `schema_migrations`.
 
+Research Copilot migration `002_copilot.sql` adds `copilot_settings` and `copilot_usage`.
+
 ## Authentication model
 
 1. Register / login with email + password.
@@ -113,6 +125,12 @@ All routes are under `/api`.
 | CRUD | `/api/hypotheses` | Yes | Hypotheses |
 | CRUD | `/api/results` | Yes | Simulation results |
 | CRUD | `/api/notes` | Yes | Research notes |
+| GET | `/api/copilot/status` | Optional | Copilot availability, limits, spend |
+| POST | `/api/copilot/estimate` | Authorised | Estimated request cost |
+| POST | `/api/copilot/literature` | Authorised | Retrieve public scientific metadata |
+| POST | `/api/copilot/generate` | Authorised | Study design, classification, or analysis |
+| GET | `/api/copilot/usage` | Authorised | Usage dashboard |
+| PUT | `/api/copilot/admin/settings` | Admin | Adjust local spending limits |
 
 ## Out of scope (Phase 1)
 

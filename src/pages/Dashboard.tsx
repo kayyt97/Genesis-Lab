@@ -90,6 +90,7 @@ export function DashboardPage() {
             <Link to="/hypothesis-builder"><Button variant="secondary">Hypothesis Builder</Button></Link>
             <Link to="/microscope"><Button variant="secondary">Digital Microscope</Button></Link>
             <Link to="/genome-foundry"><Button variant="secondary">Genome Foundry</Button></Link>
+            <Link to="/copilot"><Button variant="secondary">Research Copilot</Button></Link>
           </div>
         </Card>
 

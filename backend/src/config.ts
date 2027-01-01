@@ -46,6 +46,14 @@ const envSchema = z.object({
       return v === '1' || v.toLowerCase() === 'true';
     }),
   SESSION_TTL_DAYS: z.coerce.number().int().positive().default(14),
+  PPQ_API_KEY: z.string().optional().default(''),
+  PPQ_BASE_URL: z.string().url().default('https://api.ppq.ai/v1'),
+  PPQ_RESEARCH_MODEL: z.string().default('openai/gpt-6.2-sol'),
+  PPQ_ECONOMICAL_MODEL: z.string().default('openai/gpt-6-luna'),
+  COPILOT_ADMIN_EMAILS: z.string().optional().default(''),
+  COPILOT_ALLOWED_EMAILS: z.string().optional().default(''),
+  COPILOT_DAILY_LIMIT_USD: z.coerce.number().positive().default(1),
+  COPILOT_MONTHLY_LIMIT_USD: z.coerce.number().positive().default(10),
 });
 
 export type AppConfig = {
@@ -58,7 +66,22 @@ export type AppConfig = {
   cookieSecure: boolean;
   sessionTtlDays: number;
   sessionCookieName: string;
+  ppqApiKey: string;
+  ppqBaseUrl: string;
+  ppqResearchModel: string;
+  ppqEconomicalModel: string;
+  copilotAdminEmails: string[];
+  copilotAllowedEmails: string[];
+  copilotDailyLimitUsd: number;
+  copilotMonthlyLimitUsd: number;
 };
+
+function parseEmailList(value: string): string[] {
+  return value
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+}
 
 let cached: AppConfig | null = null;
 
@@ -84,6 +107,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     cookieSecure,
     sessionTtlDays: data.SESSION_TTL_DAYS,
     sessionCookieName: 'genesis_session',
+    ppqApiKey: data.PPQ_API_KEY.trim(),
+    ppqBaseUrl: data.PPQ_BASE_URL.replace(/\/$/, ''),
+    ppqResearchModel: data.PPQ_RESEARCH_MODEL,
+    ppqEconomicalModel: data.PPQ_ECONOMICAL_MODEL,
+    copilotAdminEmails: parseEmailList(data.COPILOT_ADMIN_EMAILS),
+    copilotAllowedEmails: parseEmailList(data.COPILOT_ALLOWED_EMAILS),
+    copilotDailyLimitUsd: data.COPILOT_DAILY_LIMIT_USD,
+    copilotMonthlyLimitUsd: data.COPILOT_MONTHLY_LIMIT_USD,
   };
 
   if (env === process.env) cached = config;

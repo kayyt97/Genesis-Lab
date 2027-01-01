@@ -14,10 +14,12 @@ import { experimentsRouter } from './routes/experiments.js';
 import { hypothesesRouter } from './routes/hypotheses.js';
 import { resultsRouter } from './routes/results.js';
 import { notesRouter } from './routes/notes.js';
+import { copilotRouter, type CopilotRouterOptions } from './routes/copilot.js';
 
 export type CreateAppOptions = {
   pool: DbPool;
   config: AppConfig;
+  copilot?: CopilotRouterOptions;
 };
 
 export function createApp(options: CreateAppOptions): Express {
@@ -47,6 +49,7 @@ export function createApp(options: CreateAppOptions): Express {
   api.use('/hypotheses', hypothesesRouter(pool));
   api.use('/results', resultsRouter(pool));
   api.use('/notes', notesRouter(pool));
+  api.use('/copilot', copilotRouter(pool, config, options.copilot));
 
   app.use('/api', api);
   app.use(notFoundHandler);

@@ -54,6 +54,7 @@ describe('Genesis API Phase 1', () => {
       '/api/hypotheses',
       '/api/results',
       '/api/notes',
+      '/api/copilot/usage',
     ];
     for (const path of endpoints) {
       const res = await request(app).get(path);
