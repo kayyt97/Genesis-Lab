@@ -1,3 +1,28 @@
+# Genesis Lab
+
+Genesis Lab is an educational scientific simulation and research workspace. Genome Foundry is an independent computational genomics division documented in [`docs/GENOME-FOUNDRY.md`](docs/GENOME-FOUNDRY.md).
+
+## Local execution
+
+```bash
+npm install
+npm run dev
+```
+
+Production build:
+
+```bash
+npm run build
+```
+
+Tests:
+
+```bash
+bun test src/tests
+```
+
+Do not deploy unfinished work or change production deployment settings without explicit approval.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
