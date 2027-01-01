@@ -3,6 +3,7 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import { AboutThisTool } from '../components/ui/AboutThisTool';
 import { OrganismPreview, Model3DSlot } from '../components/genomeFoundry/OrganismPreview';
+import { HumanPathwayView } from '../components/genomeFoundry/HumanPathwayView';
 import { COMPLEXITY_LABELS, PHENOTYPE_TRAITS, TRAIT_CATEGORY_LABELS } from '../genomeFoundry/data/traits';
 import { getSpeciesObservation } from '../genomeFoundry/data/speciesNotes';
 import { SNAPSHOT_RETRIEVED_ON, SNAPSHOT_VERSION } from '../genomeFoundry/data/library';
@@ -34,8 +35,11 @@ import {
   upsertExperiment,
 } from '../genomeFoundry/services/experimentPersistence';
 import { buildFoundryReport, exportFoundryReportJson, exportFoundryReportPdf } from '../genomeFoundry/services/reportExport';
+import { listDiseaseCases, searchHumanDisease, type DiseaseSearchHit } from '../genomeFoundry/services/diseaseExplorer';
+import { CLINICAL_DISCLAIMER, DISEASE_CLASS_LABELS, getDiseaseCase } from '../genomeFoundry/data/humanDiseases';
 import type {
   AnalysisBundle,
+  DiseaseSearchField,
   FoundryExperiment,
   GeneFunctionAnnotation,
   GeneRecord,
@@ -54,6 +58,13 @@ const CHANGE_KINDS: HypotheticalChangeKind[] = [
   'expression-decrease-hypothesis',
   'loss-of-function-hypothesis',
   'regulatory-uncertainty',
+];
+
+const HUMAN_CHANGE_KINDS: HypotheticalChangeKind[] = [
+  ...CHANGE_KINDS,
+  'restoration-of-function-hypothesis',
+  'epigenetic-mechanism-hypothesis',
+  'downstream-effect-hypothesis',
 ];
 
 function emptyAnalysis(): AnalysisBundle {
@@ -97,8 +108,16 @@ export function GenomeFoundryPage() {
   const [busy, setBusy] = useState(false);
   const [persistMessage, setPersistMessage] = useState<string | null>(null);
   const [leftTab, setLeftTab] = useState<'library' | 'chromosomes' | 'experiments'>('library');
-  const [centreTab, setCentreTab] = useState<'genome' | 'compare' | 'analysis' | 'report'>('genome');
+  const [centreTab, setCentreTab] = useState<'genome' | 'disease' | 'compare' | 'analysis' | 'report'>('genome');
   const [restoreExperiment, setRestoreExperiment] = useState<FoundryExperiment | null>(null);
+  const [diseaseField, setDiseaseField] = useState<DiseaseSearchField>('condition');
+  const [diseaseQuery, setDiseaseQuery] = useState('cystic fibrosis');
+  const [diseaseHit, setDiseaseHit] = useState<DiseaseSearchHit | null>(null);
+  const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
+  const [compareExperimentId, setCompareExperimentId] = useState('');
+  const isHuman = baseId === 'GF-HSAP';
+  const selectedCase = selectedCaseId ? getDiseaseCase(selectedCaseId) ?? null : diseaseHit?.caseStudy ?? null;
+  const activeChangeKinds = isHuman ? HUMAN_CHANGE_KINDS : CHANGE_KINDS;
 
   const filteredOrganisms = useMemo(() => getLibraryOrganisms(query), [query]);
   const base = getLibraryOrganism(baseId) ?? organisms[0];
@@ -132,6 +151,10 @@ export function GenomeFoundryPage() {
     setChromosome(base.chromosomes[0]?.name ?? '');
     setSelectedGene(null);
     setFunctionAnn(null);
+    if (base.id !== 'GF-HSAP') {
+      setCentreTab((tab) => (tab === 'disease' ? 'genome' : tab));
+      setChangeKind((kind) => (HUMAN_CHANGE_KINDS.includes(kind) && !CHANGE_KINDS.includes(kind) ? 'regulatory-uncertainty' : kind));
+    }
   }, [base?.id, restoreExperiment]);
 
   useEffect(() => {
@@ -260,6 +283,9 @@ export function GenomeFoundryPage() {
       },
       scientificReferences: analysis.references,
       researchNotes: notes,
+      selectedConditionId: isHuman ? selectedCase?.id ?? null : null,
+      diseaseSearchQuery: isHuman ? diseaseQuery : undefined,
+      researchQuestions: isHuman ? selectedCase?.researchQuestions ?? [] : undefined,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
       version: existing?.version ?? 1,
@@ -284,6 +310,8 @@ export function GenomeFoundryPage() {
     setComparisonId(experiment.comparisonOrganismId ?? '');
     setTraits(experiment.desiredCharacteristics);
     setNotes(experiment.researchNotes);
+    setSelectedCaseId(experiment.selectedConditionId ?? null);
+    setDiseaseQuery(experiment.diseaseSearchQuery ?? '');
     setAngle(experiment.visualPreview.viewingAngle);
     setSimulation({
       organismId: experiment.baseOrganismId,
@@ -428,7 +456,7 @@ export function GenomeFoundryPage() {
 
         <section className="gf-centre" aria-label="Genome exploration and analysis">
           <div className="gf-tabs" role="tablist">
-            {(['genome', 'compare', 'analysis', 'report'] as const).map((tab) => (
+            {(isHuman ? (['genome', 'disease', 'compare', 'analysis', 'report'] as const) : (['genome', 'compare', 'analysis', 'report'] as const)).map((tab) => (
               <button key={tab} type="button" role="tab" aria-selected={centreTab === tab} className={centreTab === tab ? 'active' : ''} onClick={() => setCentreTab(tab)}>
                 {tab}
               </button>
@@ -506,7 +534,7 @@ export function GenomeFoundryPage() {
                   <div className="gf-sim-form">
                     <p className="gf-kicker">Simulated experimental annotation — not a sequence edit</p>
                     <select value={changeKind} onChange={(event) => setChangeKind(event.target.value as HypotheticalChangeKind)} aria-label="Hypothetical annotation type">
-                      {CHANGE_KINDS.map((kind) => <option key={kind} value={kind}>{kind.replaceAll('-', ' ')}</option>)}
+                      {activeChangeKinds.map((kind) => <option key={kind} value={kind}>{kind.replaceAll('-', ' ')}</option>)}
                     </select>
                     <input value={annotationNote} onChange={(event) => setAnnotationNote(event.target.value)} placeholder="Research note for this hypothesis" />
                     <Button size="sm" onClick={addAnnotation}>Add hypothetical annotation</Button>
@@ -532,6 +560,77 @@ export function GenomeFoundryPage() {
             </div>
           )}
 
+          {centreTab === 'disease' && isHuman && (
+            <div className="gf-panel">
+              <h2>Human Disease Genetics</h2>
+              <p className="gf-warn">{CLINICAL_DISCLAIMER}</p>
+              <div className="gf-row">
+                <label>
+                  Search by
+                  <select value={diseaseField} onChange={(event) => setDiseaseField(event.target.value as DiseaseSearchField)} aria-label="Disease search field">
+                    <option value="condition">Disease or disorder</option>
+                    <option value="gene">Gene symbol</option>
+                    <option value="chromosome">Chromosome</option>
+                    <option value="variant">Genetic variant</option>
+                    <option value="gene-id">NCBI Gene ID</option>
+                  </select>
+                </label>
+                <label>
+                  Query
+                  <input value={diseaseQuery} onChange={(event) => setDiseaseQuery(event.target.value)} placeholder="Condition, gene, chromosome, variant or Gene ID" />
+                </label>
+                <Button size="sm" onClick={() => {
+                  void searchHumanDisease({ organism: base, field: diseaseField, query: diseaseQuery, dataMode: status.mode }).then((hit) => {
+                    setDiseaseHit(hit);
+                    setSelectedCaseId(hit.caseStudy?.id ?? null);
+                    appendLog(`Human disease search completed for ${diseaseQuery || 'the case library'}.`);
+                  });
+                }}>Search disease evidence</Button>
+              </div>
+              <div className="gf-case-list">
+                {listDiseaseCases().map((study) => (
+                  <button key={study.id} type="button" className={selectedCase?.id === study.id ? 'active' : ''} onClick={() => setSelectedCaseId(study.id)}>
+                    <strong>{study.name}</strong>
+                    <span>{DISEASE_CLASS_LABELS[study.diseaseClass]}</span>
+                  </button>
+                ))}
+              </div>
+              {selectedCase && (
+                <article className="gf-finding">
+                  <header>
+                    <strong>{selectedCase.name}</strong>
+                    <span className={`gf-cat gf-cat-${selectedCase.evidenceCategory}`}>{selectedCase.evidenceCategory.replaceAll('-', ' ')}</span>
+                  </header>
+                  <p>{DISEASE_CLASS_LABELS[selectedCase.diseaseClass]}</p>
+                  <p><strong>Inheritance.</strong> {selectedCase.inheritance}</p>
+                  <p><strong>Documented mechanism.</strong> {selectedCase.mechanism}</p>
+                  <p><strong>Pathway.</strong> {selectedCase.pathway}</p>
+                  <p className="text-muted">{selectedCase.evidenceNote}</p>
+                  <ul>{selectedCase.references.map((ref) => <li key={ref.url}><a href={ref.url} target="_blank" rel="noreferrer">{ref.label}</a></li>)}</ul>
+                </article>
+              )}
+              {diseaseHit && (
+                <div>
+                  <h3>Retrieved evidence</h3>
+                  <p>Genes: {diseaseHit.genes.map((gene) => `${gene.symbol} (${gene.geneId}, chr ${gene.chromosome})`).join('; ') || 'none retrieved'}</p>
+                  {diseaseHit.clinGen.map((gene) => gene && (
+                    <p key={gene.hgncId}>ClinGen {gene.symbol}: {gene.location}; GRCh38 {gene.grch38}; validity curation {gene.hasValidity ? 'present' : 'not flagged'}; dosage {gene.hasDosage ? 'present' : 'not flagged'}. <a href={gene.url} target="_blank" rel="noreferrer">ClinGen record</a></p>
+                  ))}
+                  {diseaseHit.clinVar.map((record) => (
+                    <article key={record.uid} className="gf-finding">
+                      <strong>{record.title}</strong>
+                      <p>{record.accession} · {record.classification} · {record.reviewStatus}</p>
+                      <p className="text-muted">{record.traits.join('; ') || 'Trait not reported'}</p>
+                      <a href={record.url} target="_blank" rel="noreferrer">ClinVar record</a>
+                    </article>
+                  ))}
+                  <ul>{diseaseHit.notes.map((note) => <li key={note}>{note}</li>)}</ul>
+                </div>
+              )}
+              <HumanPathwayView study={selectedCase} annotations={simulation.annotations} />
+            </div>
+          )}
+
           {centreTab === 'compare' && (
             <div className="gf-panel">
               <h2>Reference versus experimental model</h2>
@@ -548,6 +647,25 @@ export function GenomeFoundryPage() {
                   <ul>{simulation.annotations.map((item) => <li key={item.id}>{item.symbol}: {item.note}</li>)}</ul>
                 </div>
               </div>
+              {experiments.length > 1 && (
+                <div>
+                  <h3>Compare saved experiments</h3>
+                  <select value={compareExperimentId} onChange={(event) => setCompareExperimentId(event.target.value)} aria-label="Experiment to compare">
+                    <option value="">Select a saved experiment</option>
+                    {experiments.map((experiment) => <option key={experiment.id} value={experiment.id}>{experiment.name} · {experiment.specimenId}</option>)}
+                  </select>
+                  {compareExperimentId && (() => {
+                    const other = experiments.find((experiment) => experiment.id === compareExperimentId);
+                    if (!other) return null;
+                    return (
+                      <div className="gf-compare-grid">
+                        <p>Current: {experimentName}; condition {selectedCase?.name ?? 'none'}; annotations {simulation.annotations.length}</p>
+                        <p>Saved: {other.name}; condition {other.selectedConditionId ? getDiseaseCase(other.selectedConditionId)?.name ?? other.selectedConditionId : 'none'}; annotations {other.hypotheticalModifications.length}</p>
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
               {comparison && dossier && (
                 <div>
                   <h3>Cross-species context</h3>
@@ -616,6 +734,7 @@ export function GenomeFoundryPage() {
           <OrganismPreview organism={base} traits={[]} angle={angle} speculative={false} title="Reference organism" />
           {compareView && <OrganismPreview organism={base} traits={traits} angle={angle} speculative title="Hypothetical modified organism" />}
           {show3dSlot && <Model3DSlot organism={base} />}
+          {isHuman && <HumanPathwayView study={selectedCase} annotations={simulation.annotations} />}
 
           <h3>Desired phenotype</h3>
           {CATEGORIES.map((category) => (

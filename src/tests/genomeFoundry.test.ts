@@ -21,6 +21,8 @@ import {
 } from '../genomeFoundry/services/experimentPersistence';
 import { buildFoundryReport, reportToPlainText } from '../genomeFoundry/services/reportExport';
 import { buildPdfDocument } from '../genomeFoundry/services/pdfExport';
+import { searchHumanDisease } from '../genomeFoundry/services/diseaseExplorer';
+import { HUMAN_DISEASE_CASES } from '../genomeFoundry/data/humanDiseases';
 import type { FoundryExperiment } from '../genomeFoundry/types';
 
 const memoryStore = new Map<string, string>();
@@ -46,7 +48,7 @@ function installMemoryStorage() {
 describe('Genome Foundry reference library', () => {
   test('includes the six requested organisms with real NCBI accessions', () => {
     const organisms = listReferenceOrganisms();
-    expect(organisms).toHaveLength(6);
+    expect(organisms).toHaveLength(7);
     const byName = Object.fromEntries(organisms.map((item) => [item.scientificName, item]));
     expect(byName['Xenopus tropicalis'].assembly.accession).toBe('GCF_000004195.4');
     expect(byName['Ambystoma mexicanum'].assembly.accession).toBe('GCF_040938575.1');
@@ -54,6 +56,21 @@ describe('Genome Foundry reference library', () => {
     expect(byName['Gallus gallus'].assembly.accession).toBe('GCF_016699485.2');
     expect(byName['Anolis carolinensis'].assembly.accession).toBe('GCF_035594765.1');
     expect(byName['Mus musculus'].assembly.accession).toBe('GCF_000001635.27');
+    expect(byName['Homo sapiens'].assembly.accession).toBe('GCF_000001405.40');
+    expect(byName['Homo sapiens'].assembly.assemblyName).toBe('GRCh38.p14');
+    expect(byName['Homo sapiens'].taxonId).toBe(9606);
+  });
+
+  test('human reference includes chromosomes 1-22, X, Y and mitochondrial DNA', () => {
+    const human = getReferenceOrganism('GF-HSAP');
+    const names = human?.chromosomes.map((chr) => chr.name) ?? [];
+    for (const expected of [...Array.from({ length: 22 }, (_, index) => String(index + 1)), 'X', 'Y', 'MT']) {
+      expect(names).toContain(expected);
+    }
+    const htt = human?.seedGenes.find((gene) => gene.symbol === 'HTT');
+    expect(htt?.geneId).toBe('3064');
+    expect(htt?.chromosome).toBe('4');
+    expect(human?.seedGenes.some((gene) => gene.symbol === 'CFTR' && gene.geneId === '1080')).toBe(true);
   });
 
   test('chromosome records come from assembly reports and are not empty', () => {
@@ -218,8 +235,101 @@ describe('Genome Foundry persistence and reports', () => {
     expect(text).toContain('does not contain executable biological engineering designs');
     expect(text.toLowerCase()).not.toContain('guide rna');
     expect(text.toLowerCase()).not.toContain('pam site');
+    expect(text.toLowerCase()).toContain('clinical treatment recommendations');
     const pdf = buildPdfDocument(report.title, text);
     expect(pdf.type).toBe('application/pdf');
     expect(pdf.size).toBeGreaterThan(100);
+  });
+});
+
+describe('Genome Foundry human disease genetics', () => {
+  test('case library distinguishes disease classes and includes the requested conditions', () => {
+    const names = HUMAN_DISEASE_CASES.map((item) => item.name);
+    expect(names).toContain('Cystic fibrosis');
+    expect(names).toContain('Sickle cell disease');
+    expect(names).toContain('Phenylketonuria');
+    expect(names).toContain("Huntington's disease");
+    expect(names).toContain('Duchenne muscular dystrophy');
+    expect(names).toContain('Hereditary cancer susceptibility');
+    expect(names).toContain('Russell-Silver syndrome');
+    expect(HUMAN_DISEASE_CASES.some((item) => item.diseaseClass === 'imprinting')).toBe(true);
+    expect(HUMAN_DISEASE_CASES.some((item) => item.diseaseClass === 'polygenic')).toBe(true);
+    expect(HUMAN_DISEASE_CASES.some((item) => item.diseaseClass === 'chromosomal')).toBe(true);
+  });
+
+  test('disease search resolves cystic fibrosis and HTT without substituting SLC6A4', async () => {
+    const human = getReferenceOrganism('GF-HSAP')!;
+    const byCondition = await searchHumanDisease({
+      organism: human,
+      field: 'condition',
+      query: 'cystic fibrosis',
+      dataMode: 'demonstration',
+    });
+    expect(byCondition.caseStudy?.geneIds).toContain('1080');
+    expect(byCondition.genes.some((gene) => gene.symbol === 'CFTR')).toBe(true);
+
+    const byGene = await searchHumanDisease({
+      organism: human,
+      field: 'gene',
+      query: 'HTT',
+      dataMode: 'demonstration',
+    });
+    expect(byGene.genes.some((gene) => gene.geneId === '3064' && gene.symbol === 'HTT')).toBe(true);
+    expect(byGene.genes.some((gene) => gene.symbol === 'SLC6A4')).toBe(false);
+  });
+
+  test('human restoration annotations remain simulation-only and reports stay non-clinical', async () => {
+    const human = freezeReferenceOrganism(getReferenceOrganism('GF-HSAP')!);
+    const before = freezeReferenceOrganism(human);
+    const cftr = human.seedGenes.find((gene) => gene.symbol === 'CFTR')!;
+    const state = addHypotheticalAnnotation(
+      createSimulationState(human.id),
+      human,
+      cftr,
+      'restoration-of-function-hypothesis',
+      'Educational hypothesis only',
+    );
+    expect(state.annotations[0]?.kind).toBe('restoration-of-function-hypothesis');
+    expect(assertReferenceImmutable(before, human)).toBe(true);
+
+    const report = buildFoundryReport({
+      objective: 'Inspect documented CFTR mechanism',
+      organism: human,
+      traits: [],
+      analysis: {
+        generatedAt: new Date().toISOString(),
+        dataMode: 'demonstration',
+        findings: [],
+        assessments: [],
+        limitations: ['Educational model only'],
+        references: human.references,
+      },
+      experiment: {
+        id: 'GF-EXP-HUMAN',
+        specimenId: 'GF-SPC-HUMAN',
+        name: 'Human CF case',
+        baseOrganismId: human.id,
+        comparisonOrganismId: null,
+        referenceGenomeVersion: human.assembly.assemblyName,
+        referenceAssemblyAccession: human.assembly.accession,
+        desiredCharacteristics: [],
+        hypotheticalModifications: state.annotations,
+        comparativeFindings: [],
+        plausibilityAssessment: [],
+        visualPreview: { label: 'Speculative visual hypothesis', viewingAngle: 'lateral', speculative: true },
+        scientificReferences: human.references,
+        researchNotes: 'note',
+        createdAt: '2027-01-01T00:00:00.000Z',
+        updatedAt: '2027-01-01T00:00:00.000Z',
+        version: 1,
+        versionHistory: [],
+        selectedConditionId: 'case-cf',
+      },
+    });
+    const text = reportToPlainText(report);
+    expect(text).toContain('Cystic fibrosis');
+    expect(text).toContain('CFTR');
+    expect(text.toLowerCase()).not.toContain('prescribe');
+    expect(text.toLowerCase()).not.toContain('guide rna');
   });
 });
