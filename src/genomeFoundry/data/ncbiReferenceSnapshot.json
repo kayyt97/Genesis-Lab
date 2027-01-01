@@ -1,7 +1,7 @@
 {
   "datasetVersion": "ncbi-datasets-v2-snapshot-2027-01-01",
   "retrievedOn": "2027-01-01",
-  "retrievedAt": "2027-01-01T00:49:09.875169+00:00",
+  "retrievedAt": "2027-01-01T01:30:54.582137+00:00",
   "sources": [
     "https://api.ncbi.nlm.nih.gov/datasets/v2/",
     "https://www.ncbi.nlm.nih.gov/datasets/",
@@ -3319,6 +3319,635 @@
       ],
       "retrievedOn": "2027-01-01",
       "datasetVersion": "GRCm39"
+    },
+    {
+      "id": "GF-HSAP",
+      "taxonId": 9606,
+      "scientificName": "Homo sapiens",
+      "commonName": "human",
+      "ensemblSpecies": "homo_sapiens",
+      "ncbiCommon": "human",
+      "ncbiCommonName": "human",
+      "classification": {
+        "kingdom": {
+          "id": 33208,
+          "name": "Metazoa"
+        },
+        "phylum": {
+          "id": 7711,
+          "name": "Chordata"
+        },
+        "class": {
+          "id": 40674,
+          "name": "Mammalia"
+        },
+        "order": {
+          "id": 9443,
+          "name": "Primates"
+        },
+        "family": {
+          "id": 9604,
+          "name": "Hominidae"
+        },
+        "genus": {
+          "id": 9605,
+          "name": "Homo"
+        },
+        "species": {
+          "id": 9606,
+          "name": "Homo sapiens"
+        },
+        "domain": {
+          "id": 2759,
+          "name": "Eukaryota"
+        }
+      },
+      "assembly": {
+        "accession": "GCF_000001405.40",
+        "pairedAccession": "GCA_000001405.29",
+        "assemblyName": "GRCh38.p14",
+        "assemblyLevel": "Chromosome",
+        "assemblyStatus": "current",
+        "refseqCategory": "reference genome",
+        "releaseDate": "2022-02-03",
+        "submitter": "Genome Reference Consortium",
+        "sourceDatabase": "SOURCE_DATABASE_REFSEQ",
+        "totalSequenceLength": "3099441038",
+        "gcPercent": 41,
+        "chromosomeCountReported": 24,
+        "annotationName": "GCF_000001405.40-RS_2026_11",
+        "annotationReleaseDate": "2026-11-07",
+        "annotationPipeline": "NCBI Eukaryotic Genome Annotation Pipeline (EGAP)",
+        "geneCounts": {
+          "total": 59807,
+          "protein_coding": 20054,
+          "non_coding": 22245,
+          "pseudogene": 17097,
+          "other": 411
+        }
+      },
+      "chromosomes": [
+        {
+          "name": "1",
+          "length": 248956422,
+          "refseq": "NC_000001.11",
+          "genbank": "CM000663.2",
+          "gcPercent": 41.5,
+          "ucsc": "chr1"
+        },
+        {
+          "name": "2",
+          "length": 242193529,
+          "refseq": "NC_000002.12",
+          "genbank": "CM000664.2",
+          "gcPercent": 40.5,
+          "ucsc": "chr2"
+        },
+        {
+          "name": "3",
+          "length": 198295559,
+          "refseq": "NC_000003.12",
+          "genbank": "CM000665.2",
+          "gcPercent": 40,
+          "ucsc": "chr3"
+        },
+        {
+          "name": "4",
+          "length": 190214555,
+          "refseq": "NC_000004.12",
+          "genbank": "CM000666.2",
+          "gcPercent": 38.5,
+          "ucsc": "chr4"
+        },
+        {
+          "name": "5",
+          "length": 181538259,
+          "refseq": "NC_000005.10",
+          "genbank": "CM000667.2",
+          "gcPercent": 39.5,
+          "ucsc": "chr5"
+        },
+        {
+          "name": "6",
+          "length": 170805979,
+          "refseq": "NC_000006.12",
+          "genbank": "CM000668.2",
+          "gcPercent": 39.5,
+          "ucsc": "chr6"
+        },
+        {
+          "name": "7",
+          "length": 159345973,
+          "refseq": "NC_000007.14",
+          "genbank": "CM000669.2",
+          "gcPercent": 41,
+          "ucsc": "chr7"
+        },
+        {
+          "name": "8",
+          "length": 145138636,
+          "refseq": "NC_000008.11",
+          "genbank": "CM000670.2",
+          "gcPercent": 40,
+          "ucsc": "chr8"
+        },
+        {
+          "name": "9",
+          "length": 138394717,
+          "refseq": "NC_000009.12",
+          "genbank": "CM000671.2",
+          "gcPercent": 41.5,
+          "ucsc": "chr9"
+        },
+        {
+          "name": "10",
+          "length": 133797422,
+          "refseq": "NC_000010.11",
+          "genbank": "CM000672.2",
+          "gcPercent": 41.5,
+          "ucsc": "chr10"
+        },
+        {
+          "name": "11",
+          "length": 135086622,
+          "refseq": "NC_000011.10",
+          "genbank": "CM000673.2",
+          "gcPercent": 41.5,
+          "ucsc": "chr11"
+        },
+        {
+          "name": "12",
+          "length": 133275309,
+          "refseq": "NC_000012.12",
+          "genbank": "CM000674.2",
+          "gcPercent": 41,
+          "ucsc": "chr12"
+        },
+        {
+          "name": "13",
+          "length": 114364328,
+          "refseq": "NC_000013.11",
+          "genbank": "CM000675.2",
+          "gcPercent": 38.5,
+          "ucsc": "chr13"
+        },
+        {
+          "name": "14",
+          "length": 107043718,
+          "refseq": "NC_000014.9",
+          "genbank": "CM000676.2",
+          "gcPercent": 41,
+          "ucsc": "chr14"
+        },
+        {
+          "name": "15",
+          "length": 101991189,
+          "refseq": "NC_000015.10",
+          "genbank": "CM000677.2",
+          "gcPercent": 42,
+          "ucsc": "chr15"
+        },
+        {
+          "name": "16",
+          "length": 90338345,
+          "refseq": "NC_000016.10",
+          "genbank": "CM000678.2",
+          "gcPercent": 44.5,
+          "ucsc": "chr16"
+        },
+        {
+          "name": "17",
+          "length": 83257441,
+          "refseq": "NC_000017.11",
+          "genbank": "CM000679.2",
+          "gcPercent": 45.5,
+          "ucsc": "chr17"
+        },
+        {
+          "name": "18",
+          "length": 80373285,
+          "refseq": "NC_000018.10",
+          "genbank": "CM000680.2",
+          "gcPercent": 39.5,
+          "ucsc": "chr18"
+        },
+        {
+          "name": "19",
+          "length": 58617616,
+          "refseq": "NC_000019.10",
+          "genbank": "CM000681.2",
+          "gcPercent": 48,
+          "ucsc": "chr19"
+        },
+        {
+          "name": "20",
+          "length": 64444167,
+          "refseq": "NC_000020.11",
+          "genbank": "CM000682.2",
+          "gcPercent": 44,
+          "ucsc": "chr20"
+        },
+        {
+          "name": "21",
+          "length": 46709983,
+          "refseq": "NC_000021.9",
+          "genbank": "CM000683.2",
+          "gcPercent": 41,
+          "ucsc": "chr21"
+        },
+        {
+          "name": "22",
+          "length": 50818468,
+          "refseq": "NC_000022.11",
+          "genbank": "CM000684.2",
+          "gcPercent": 47,
+          "ucsc": "chr22"
+        },
+        {
+          "name": "X",
+          "length": 156040895,
+          "refseq": "NC_000023.11",
+          "genbank": "CM000685.2",
+          "gcPercent": 39.5,
+          "ucsc": "chrX"
+        },
+        {
+          "name": "Y",
+          "length": 57227415,
+          "refseq": "NC_000024.10",
+          "genbank": "CM000686.2",
+          "gcPercent": 40,
+          "ucsc": "chrY"
+        },
+        {
+          "name": "MT",
+          "length": 16569,
+          "refseq": "NC_012920.1",
+          "genbank": "J01415.2",
+          "gcPercent": 44.5,
+          "ucsc": "chrM"
+        }
+      ],
+      "seedGenes": [
+        {
+          "geneId": "1080",
+          "symbol": "CFTR",
+          "description": "CF transmembrane conductance regulator",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "ensemblGeneIds": [
+            "ENSG00000001626"
+          ],
+          "swissProtAccessions": [
+            "P13569"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000007.14",
+          "start": 117480025,
+          "end": 117668665,
+          "orientation": "plus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "3043",
+          "symbol": "HBB",
+          "description": "hemoglobin subunit beta",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "11",
+          "ensemblGeneIds": [
+            "ENSG00000244734"
+          ],
+          "swissProtAccessions": [
+            "P68871"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000011.10",
+          "start": 5225464,
+          "end": 5227071,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "5053",
+          "symbol": "PAH",
+          "description": "phenylalanine hydroxylase",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "12",
+          "ensemblGeneIds": [
+            "ENSG00000171759"
+          ],
+          "swissProtAccessions": [
+            "P00439"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000012.12",
+          "start": 102836889,
+          "end": 102958441,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "3064",
+          "symbol": "HTT",
+          "description": "huntingtin",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "4",
+          "ensemblGeneIds": [
+            "ENSG00000197386"
+          ],
+          "swissProtAccessions": [
+            "P42858"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000004.12",
+          "start": 3074681,
+          "end": 3243960,
+          "orientation": "plus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "1756",
+          "symbol": "DMD",
+          "description": "dystrophin",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "X",
+          "ensemblGeneIds": [
+            "ENSG00000198947"
+          ],
+          "swissProtAccessions": [
+            "P11532"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000023.11",
+          "start": 31119222,
+          "end": 33339388,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "672",
+          "symbol": "BRCA1",
+          "description": "BRCA1 DNA repair associated",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "17",
+          "ensemblGeneIds": [
+            "ENSG00000012048"
+          ],
+          "swissProtAccessions": [
+            "P38398"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000017.11",
+          "start": 43044295,
+          "end": 43170327,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "675",
+          "symbol": "BRCA2",
+          "description": "BRCA2 DNA repair associated",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "13",
+          "ensemblGeneIds": [
+            "ENSG00000139618"
+          ],
+          "swissProtAccessions": [
+            "P51587"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000013.11",
+          "start": 32315077,
+          "end": 32400268,
+          "orientation": "plus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "4292",
+          "symbol": "MLH1",
+          "description": "mutL homolog 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "3",
+          "ensemblGeneIds": [
+            "ENSG00000076242"
+          ],
+          "swissProtAccessions": [
+            "P40692"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000003.12",
+          "start": 36993466,
+          "end": 37050846,
+          "orientation": "plus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "283120",
+          "symbol": "H19",
+          "description": "H19 imprinted maternally expressed transcript",
+          "geneType": "ncRNA",
+          "chromosome": "11",
+          "ensemblGeneIds": [
+            "ENSG00000130600"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000011.10",
+          "start": 1995176,
+          "end": 2001266,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "3481",
+          "symbol": "IGF2",
+          "description": "insulin like growth factor 2",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "11",
+          "ensemblGeneIds": [
+            "ENSG00000167244"
+          ],
+          "swissProtAccessions": [
+            "P01344"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000011.10",
+          "start": 2129117,
+          "end": 2149566,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "1028",
+          "symbol": "CDKN1C",
+          "description": "cyclin dependent kinase inhibitor 1C",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "11",
+          "ensemblGeneIds": [
+            "ENSG00000129757"
+          ],
+          "swissProtAccessions": [
+            "P49918"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000011.10",
+          "start": 2883218,
+          "end": 2885775,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "10984",
+          "symbol": "KCNQ1OT1",
+          "description": "KCNQ1 opposite strand/antisense transcript 1",
+          "geneType": "ncRNA",
+          "chromosome": "11",
+          "ensemblGeneIds": [
+            "ENSG00000269821"
+          ],
+          "swissProtAccessions": [],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000011.10",
+          "start": 2608328,
+          "end": 2699994,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "4232",
+          "symbol": "MEST",
+          "description": "mesoderm specific transcript",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "ensemblGeneIds": [
+            "ENSG00000106484"
+          ],
+          "swissProtAccessions": [
+            "Q5EB52"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000007.14",
+          "start": 130486175,
+          "end": 130506465,
+          "orientation": "plus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "2887",
+          "symbol": "GRB10",
+          "description": "growth factor receptor bound protein 10",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "7",
+          "ensemblGeneIds": [
+            "ENSG00000106070"
+          ],
+          "swissProtAccessions": [
+            "Q13322"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000007.14",
+          "start": 50590068,
+          "end": 50793453,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        },
+        {
+          "geneId": "5325",
+          "symbol": "PLAGL1",
+          "description": "PLAG1 like zinc finger 1",
+          "geneType": "PROTEIN_CODING",
+          "chromosome": "6",
+          "ensemblGeneIds": [
+            "ENSG00000118495"
+          ],
+          "swissProtAccessions": [
+            "Q9UM63"
+          ],
+          "assemblyAccession": "GCF_000001405.40",
+          "sequenceAccession": "NC_000006.12",
+          "start": 143940300,
+          "end": 144064599,
+          "orientation": "minus",
+          "nomenclatureAuthority": "HGNC",
+          "source": "NCBI Datasets Gene API",
+          "retrievedOn": "2027-01-01"
+        }
+      ],
+      "unavailableGeneSymbols": [],
+      "ensemblAssembly": {
+        "species": "homo_sapiens",
+        "assemblyName": "GRCh38.p14",
+        "assemblyAccession": "GCA_000001405.29",
+        "karyotype": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "X",
+          "Y",
+          "MT"
+        ],
+        "retrievedOn": "2027-01-01",
+        "note": "Ensembl assembly may differ from the current NCBI RefSeq reference assembly."
+      },
+      "references": [
+        {
+          "label": "NCBI Datasets genome GCF_000001405.40",
+          "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/"
+        },
+        {
+          "label": "NCBI Taxonomy 9606",
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9606"
+        }
+      ],
+      "retrievedOn": "2027-01-01",
+      "datasetVersion": "GRCh38.p14"
     }
   ]
 }

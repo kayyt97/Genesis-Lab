@@ -100,6 +100,20 @@ export const SPECIES_OBSERVATIONS: SpeciesObservation[] = [
       { label: 'MGI Mouse Genome Informatics', url: 'https://www.informatics.jax.org/' },
     ],
   },
+  {
+    organismId: 'GF-HSAP',
+    characteristics: [
+      'Human reference genome GRCh38.p14, RefSeq accession GCF_000001405.40.',
+      'Nuclear chromosomes 1–22, X and Y, plus mitochondrial DNA, are represented as assembled molecules in the NCBI sequence report.',
+      'Human disease genetics is available only as an educational research mode and is not a diagnostic service.',
+    ],
+    evolutionaryNotes:
+      'Homo sapiens is a primate mammal. NCBI Taxonomy places humans in Mammalia, Primates, Hominidae. Comparative lookups against the other library species can report orthology, but human disease mechanisms are not assumed to transfer unchanged from model organisms.',
+    references: [
+      { label: 'NCBI Taxonomy: Homo sapiens', url: 'https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=9606' },
+      { label: 'NCBI genome GRCh38.p14', url: 'https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000001405.40/' },
+    ],
+  },
 ];
 
 export function getSpeciesObservation(organismId: string): SpeciesObservation | undefined {

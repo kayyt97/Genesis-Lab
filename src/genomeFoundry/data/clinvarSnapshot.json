@@ -1,0 +1,22 @@
+{
+  "retrievedOn": "2027-01-01",
+  "source": "NCBI ClinVar ESummary",
+  "records": [
+    {
+      "uid": "4072070",
+      "accession": "VCV004072070",
+      "title": "NM_000492.4(CFTR):c.1522_1524del (p.Phe508del)",
+      "geneSymbols": [
+        "CFTR",
+        "CFTR-AS1"
+      ],
+      "classification": "Pathogenic",
+      "reviewStatus": "criteria provided, single submitter",
+      "lastEvaluated": "2025/06/28 00:00",
+      "traits": [
+        "Cystic fibrosis"
+      ],
+      "url": "https://www.ncbi.nlm.nih.gov/clinvar/variation/4072070/"
+    }
+  ]
+}

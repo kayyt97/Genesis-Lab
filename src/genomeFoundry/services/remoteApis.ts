@@ -104,7 +104,12 @@ export async function lookupNcbiGene(taxonId: number, symbol: string): Promise<G
   const data = await fetchJson<NcbiGeneResponse>(
     `${NCBI}/gene/symbol/${encodeURIComponent(symbol)}/taxon/${taxonId}`,
   );
-  const report = data.reports?.[0];
+  const reports = data.reports ?? [];
+  const exact = reports.find((item) => {
+    const gene = item.gene ?? item;
+    return (gene.symbol ?? '').toLowerCase() === symbol.toLowerCase();
+  });
+  const report = exact ?? reports[0];
   const gene = report?.gene ?? report;
   const compact = gene ? compactNcbiGene(gene, 'NCBI Datasets Gene API (live)') : null;
   writeCache(cacheKey, compact);

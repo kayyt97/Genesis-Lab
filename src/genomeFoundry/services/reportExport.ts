@@ -1,4 +1,5 @@
 import { getTrait } from '../data/traits';
+import { getDiseaseCase } from '../data/humanDiseases';
 import type { AnalysisBundle, FoundryExperiment, OrganismRecord, SelectedTrait } from '../types';
 import { buildPdfDocument, downloadBlob } from './pdfExport';
 
@@ -27,6 +28,14 @@ export interface FoundryReport {
     specimenId: string;
     version: number;
     notes: string;
+  };
+  humanDiseaseGenetics?: {
+    condition: string;
+    genes: string[];
+    documentedMechanism: string;
+    hypotheticalModifications: string[];
+    limitations: string[];
+    researchQuestions: string[];
   };
   disclaimer: string;
 }
@@ -76,8 +85,20 @@ export function buildFoundryReport(options: {
           notes: options.experiment.researchNotes,
         }
       : undefined,
+    humanDiseaseGenetics: (() => {
+      const study = options.experiment?.selectedConditionId ? getDiseaseCase(options.experiment.selectedConditionId) : undefined;
+      if (!study) return undefined;
+      return {
+        condition: study.name,
+        genes: study.geneSymbols,
+        documentedMechanism: study.mechanism,
+        hypotheticalModifications: (options.experiment?.hypotheticalModifications ?? []).map((item) => `${item.symbol}: ${item.kind}`),
+        limitations: study.limitations,
+        researchQuestions: study.researchQuestions,
+      };
+    })(),
     disclaimer:
-      'This report contains research annotations and simulation results. It does not contain executable biological engineering designs, synthesis-ready sequences, or gene-editing instructions.',
+      'This report contains research annotations and simulation results. It does not contain executable biological engineering designs, synthesis-ready sequences, gene-editing instructions, or clinical treatment recommendations.',
   };
 }
 
@@ -112,6 +133,21 @@ export function reportToPlainText(report: FoundryReport): string {
     'References',
     ...report.references.map((item) => `- ${item.label} ${item.url}`),
     '',
+    ...(report.humanDiseaseGenetics
+      ? [
+          'Human disease genetics',
+          `Condition: ${report.humanDiseaseGenetics.condition}`,
+          `Genes: ${report.humanDiseaseGenetics.genes.join(', ') || 'none asserted'}`,
+          report.humanDiseaseGenetics.documentedMechanism,
+          'Hypothetical modifications',
+          ...report.humanDiseaseGenetics.hypotheticalModifications.map((item) => `- ${item}`),
+          'Biological limitations',
+          ...report.humanDiseaseGenetics.limitations.map((item) => `- ${item}`),
+          'Research questions',
+          ...report.humanDiseaseGenetics.researchQuestions.map((item) => `- ${item}`),
+          '',
+        ]
+      : []),
     report.disclaimer,
   ];
   return lines.join('\n');

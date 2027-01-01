@@ -42,10 +42,21 @@ Initial library, with NCBI RefSeq reference assemblies retrieved on 2027-01-01:
 | *Gallus gallus* | 9031 | bGalGal1.mat.broiler.GRCg7b | GCF_016699485.2 |
 | *Anolis carolinensis* | 28377 | rAnoCar3.1.pri | GCF_035594765.1 |
 | *Mus musculus* | 10090 | GRCm39 | GCF_000001635.27 |
+| *Homo sapiens* | 9606 | GRCh38.p14 | GCF_000001405.40 |
 
 Chromosome tables come from NCBI sequence reports. Seed genes come from the NCBI Datasets Gene API. Entire genomes are not downloaded into the browser.
 
 Ensembl assemblies can differ from the current NCBI reference. At retrieval, Ensembl still reported GRCz11 for zebrafish and AnoCar2.0v2 for green anole. Axolotl was not available through Ensembl REST. The UI labels these differences.
+
+## Human disease genetics
+
+Selecting *Homo sapiens* enables an educational Human Disease Genetics mode. Users can search by condition, gene symbol, chromosome, variant or NCBI Gene ID.
+
+The initial case library covers cystic fibrosis, sickle cell disease, phenylketonuria, Huntington’s disease, Duchenne muscular dystrophy, hereditary cancer susceptibility and Russell-Silver syndrome. It also distinguishes polygenic and chromosomal contexts from single-gene and imprinting disorders.
+
+Evidence sources include the NCBI reference snapshot, ClinVar, ClinGen, UniProt and Gene Ontology where a live lookup succeeds. Demonstration mode uses retrieved snapshots and does not invent variant classifications.
+
+Human hypothetical annotations can record restoration-of-function, expression, loss-of-function, regulatory, epigenetic and downstream-effect hypotheses. These remain simulation annotations. They are not clinical treatment instructions, executable editing designs or predictions that a disease has been eliminated.
 
 ## Live databases and demonstration mode
 
@@ -55,6 +66,8 @@ Live lookups use public APIs:
 - Ensembl REST
 - UniProt REST
 - QuickGO
+- NCBI ClinVar E-utilities, for human variant search
+- ClinGen gene search, for human gene-disease curation flags
 
 Responses are cached locally. Requests are queued and retried after rate-limit or transient failures. If remote databases are unavailable, Genome Foundry enters a labelled demonstration mode that uses the snapshot above. Demonstration mode does not fabricate missing genes or statistics.
 

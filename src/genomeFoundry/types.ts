@@ -31,7 +31,18 @@ export type HypotheticalChangeKind =
   | 'expression-increase-hypothesis'
   | 'expression-decrease-hypothesis'
   | 'loss-of-function-hypothesis'
-  | 'regulatory-uncertainty';
+  | 'regulatory-uncertainty'
+  | 'restoration-of-function-hypothesis'
+  | 'epigenetic-mechanism-hypothesis'
+  | 'downstream-effect-hypothesis';
+
+export type DiseaseClass =
+  | 'single-gene'
+  | 'polygenic'
+  | 'chromosomal'
+  | 'imprinting';
+
+export type DiseaseSearchField = 'condition' | 'gene' | 'chromosome' | 'variant' | 'gene-id';
 
 export interface SourceReference {
   label: string;
@@ -255,6 +266,9 @@ export interface FoundryExperiment {
   updatedAt: string;
   version: number;
   versionHistory: ExperimentVersion[];
+  selectedConditionId?: string | null;
+  diseaseSearchQuery?: string;
+  researchQuestions?: string[];
 }
 
 export type ViewingAngle = 'lateral' | 'dorsal' | 'ventral';

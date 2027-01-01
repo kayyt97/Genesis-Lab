@@ -23,6 +23,7 @@ function palette(organismId: string, traits: SelectedTrait[], speculative: boole
     'GF-GGAL': { body: '#c4a574', accent: '#8a5a32', belly: '#efe2c6', eye: '#2a1c12' },
     'GF-ACAR': { body: '#3f8f4a', accent: '#1f5c32', belly: '#d5e0b8', eye: '#1a2414' },
     'GF-MMUS': { body: '#8b7355', accent: '#5c4a38', belly: '#d9cbb8', eye: '#1a1410' },
+    'GF-HSAP': { body: '#c4a484', accent: '#6e5344', belly: '#e6d3c4', eye: '#2a211c' },
   };
   const colours = { ...(base[organismId] ?? base['GF-MMUS']) };
   if (reduced > 0) {
@@ -107,6 +108,18 @@ function BodyShape({ organismId, colours, angle }: { organismId: string; colours
         <path d="M220 100 Q290 88 300 104 Q286 118 220 108" fill={colours.accent} />
         <path d="M96 118 Q110 150 128 120" fill="#c45a62" opacity="0.85" />
         {!ventral && <circle cx="70" cy="90" r="4" fill={colours.eye} />}
+      </g>
+    );
+  }
+  if (organismId === 'GF-HSAP') {
+    return (
+      <g>
+        <ellipse cx="150" cy="46" rx="16" ry="18" fill={colours.body} />
+        <path d="M132 64 C128 78 126 96 130 118 L138 150 L146 150 L150 122 L154 150 L162 150 L170 118 C174 96 172 78 168 64 Z" fill={ventral ? colours.belly : colours.body} />
+        <path d="M132 74 C112 86 108 108 114 124" stroke={colours.body} strokeWidth="9" fill="none" strokeLinecap="round" />
+        <path d="M168 74 C188 86 192 108 186 124" stroke={colours.body} strokeWidth="9" fill="none" strokeLinecap="round" />
+        {!ventral && <ellipse cx="144" cy="44" rx="2" ry="1.4" fill={colours.eye} />}
+        {!ventral && <ellipse cx="156" cy="44" rx="2" ry="1.4" fill={colours.eye} />}
       </g>
     );
   }
