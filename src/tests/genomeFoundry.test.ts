@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { listReferenceOrganisms, getReferenceOrganism, freezeReferenceOrganism } from '../genomeFoundry/data/library';
+import { searchGenes } from '../genomeFoundry/services/libraryService';
 import { PHENOTYPE_TRAITS } from '../genomeFoundry/data/traits';
 import { MECHANISMS } from '../genomeFoundry/data/mechanisms';
 import {
@@ -72,6 +73,13 @@ describe('Genome Foundry reference library', () => {
     expect(zebrafish?.seedGenes.some((gene) => gene.symbol === 'mitfa')).toBe(true);
     const axolotl = getReferenceOrganism('GF-AMEX');
     expect(axolotl?.ensemblSpecies).toBeNull();
+  });
+
+  test('gene search finds tyr without requiring the matching chromosome to be selected first', async () => {
+    const zebrafish = getReferenceOrganism('GF-DRE');
+    expect(zebrafish).toBeTruthy();
+    const rows = await searchGenes(zebrafish!, 'tyr');
+    expect(rows.some((gene) => gene.symbol.toLowerCase() === 'tyr' && gene.chromosome === '15')).toBe(true);
   });
 });
 

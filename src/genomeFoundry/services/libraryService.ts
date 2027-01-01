@@ -106,17 +106,31 @@ export async function searchGenes(organism: OrganismRecord, query: string, chrom
     const matchesChr = !chromosome || gene.chromosome === chromosome;
     return matchesQuery && matchesChr;
   });
-  if (!q || remoteStatus.mode === 'demonstration' || !remoteStatus.ncbiAvailable) return local;
+  if (!q || remoteStatus.mode === 'demonstration' || !remoteStatus.ncbiAvailable) return rankGeneSearch(local, q);
   try {
     const live = await searchNcbiAnnotation(organism.assembly.accession, query, chromosome);
     const merged = [...live];
     for (const gene of local) {
       if (!merged.some((item) => item.geneId === gene.geneId)) merged.push(gene);
     }
-    return merged;
+    return rankGeneSearch(merged, q);
   } catch {
-    return local;
+    return rankGeneSearch(local, q);
   }
+}
+
+function rankGeneSearch(genes: GeneRecord[], query: string): GeneRecord[] {
+  const q = query.trim().toLowerCase();
+  return [...genes].sort((a, b) => {
+    const score = (gene: GeneRecord) => {
+      const symbol = gene.symbol.toLowerCase();
+      if (symbol === q) return 0;
+      if (symbol.startsWith(q)) return 1;
+      if (symbol.includes(q)) return 2;
+      return 3;
+    };
+    return score(a) - score(b) || a.symbol.localeCompare(b.symbol);
+  });
 }
 
 export async function loadChromosomeGenes(organism: OrganismRecord, chromosome: string, start: number, end: number) {

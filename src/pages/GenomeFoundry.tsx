@@ -155,18 +155,20 @@ export function GenomeFoundryPage() {
     if (!base) return;
     if (!geneQuery.trim()) return;
     let cancelled = false;
+    setGenes([]);
+    setGeneNote(`Searching for “${geneQuery.trim()}”…`);
     const handle = window.setTimeout(() => {
-      void searchGenes(base, geneQuery, chromosome).then((rows) => {
+      void searchGenes(base, geneQuery).then((rows) => {
         if (cancelled) return;
         setGenes(rows);
-        setGeneNote(`Search returned ${rows.length} gene record(s).`);
+        setGeneNote(`Search returned ${rows.length} gene record(s) across the reference assembly.`);
       });
     }, 250);
     return () => {
       cancelled = true;
       window.clearTimeout(handle);
     };
-  }, [geneQuery, base?.id, chromosome, status.mode]);
+  }, [geneQuery, base?.id, status.mode]);
 
   useEffect(() => {
     if (!selectedGene || !base || status.mode === 'demonstration') {
@@ -179,6 +181,11 @@ export function GenomeFoundryPage() {
   if (!base) {
     return <p>Reference organism library is empty. No genomic records were fabricated.</p>;
   }
+
+  const selectGene = (gene: GeneRecord) => {
+    setSelectedGene(gene);
+    if (gene.chromosome) setChromosome(gene.chromosome);
+  };
 
   const toggleTrait = (traitId: string) => {
     setTraits((current) => {
@@ -452,7 +459,7 @@ export function GenomeFoundryPage() {
                         className="gf-gene-tick"
                         style={{ left: `${Math.min(98, ((gene.start ?? 0) / selectedChr.length) * 100)}%` }}
                         title={`${gene.symbol} ${gene.start}–${gene.end}`}
-                        onClick={() => setSelectedGene(gene)}
+                        onClick={() => selectGene(gene)}
                       />
                     ))}
                     {simulation.annotations.filter((item) => item.chromosome === selectedChr.name).map((item) => (
@@ -472,7 +479,7 @@ export function GenomeFoundryPage() {
                   </thead>
                   <tbody>
                     {genes.map((gene) => (
-                      <tr key={gene.geneId} className={selectedGene?.geneId === gene.geneId ? 'active' : ''} onClick={() => setSelectedGene(gene)}>
+                      <tr key={gene.geneId} className={selectedGene?.geneId === gene.geneId ? 'active' : ''} onClick={() => selectGene(gene)}>
                         <td>{gene.symbol}</td>
                         <td>{gene.geneId}</td>
                         <td>{gene.chromosome ?? '—'} {gene.start && gene.end ? `${gene.start}–${gene.end}` : ''}</td>
