@@ -2,7 +2,9 @@
 
 Node.js + TypeScript REST API for Genesis Lab authentication and user-owned research data.
 
-The React/Vite frontend is **not** connected to this API yet. Browser `localStorage` (`genesis-lab-state-v3`) remains the active client persistence mechanism.
+The React/Vite frontend is **not** connected to this API yet for workspace persistence. Browser `localStorage` (`genesis-lab-state-v3`) remains the active client persistence mechanism. Research Copilot does call `/api/copilot` and `/api/auth`.
+
+On the independent Vercel deployment, this Express app is served by `api/index.ts`. See [`docs/VERCEL-DEPLOYMENT.md`](../docs/VERCEL-DEPLOYMENT.md). Do not point that deployment at JRECO.
 
 ## Stack
 

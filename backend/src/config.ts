@@ -31,6 +31,29 @@ function loadDotEnvSync(): void {
 
 loadDotEnvSync();
 
+function applyDatabaseUrlAliases(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  if (env.DATABASE_URL?.trim()) return env;
+  const alias =
+    env.POSTGRES_URL?.trim() ||
+    env.POSTGRES_PRISMA_URL?.trim() ||
+    env.DATABASE_URL_UNPOOLED?.trim() ||
+    env.POSTGRES_URL_NON_POOLING?.trim();
+  if (!alias) return env;
+  return { ...env, DATABASE_URL: alias };
+}
+
+function resolveAllowedOrigin(env: NodeJS.ProcessEnv): string | undefined {
+  if (env.ALLOWED_ORIGIN?.trim()) return env.ALLOWED_ORIGIN.trim();
+  const origins = [
+    env.VERCEL_PROJECT_PRODUCTION_URL,
+    env.VERCEL_BRANCH_URL,
+    env.VERCEL_URL,
+  ]
+    .filter((value): value is string => Boolean(value?.trim()))
+    .map((value) => (value.startsWith('http') ? value : `https://${value}`));
+  return origins.length ? [...new Set(origins)].join(',') : undefined;
+}
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   HOST: z.string().default('127.0.0.1'),
@@ -88,7 +111,13 @@ let cached: AppConfig | null = null;
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (cached && env === process.env) return cached;
 
-  const parsed = envSchema.safeParse(env);
+  const withAliases = applyDatabaseUrlAliases(env);
+  const allowedOrigin = resolveAllowedOrigin(withAliases);
+  const parsed = envSchema.safeParse({
+    ...withAliases,
+    ...(allowedOrigin ? { ALLOWED_ORIGIN: allowedOrigin } : {}),
+    ...(withAliases.VERCEL === '1' && !withAliases.NODE_ENV ? { NODE_ENV: 'production' } : {}),
+  });
   if (!parsed.success) {
     const details = parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ');
     throw new Error(`Invalid backend configuration: ${details}`);

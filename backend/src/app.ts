@@ -29,9 +29,10 @@ export function createApp(options: CreateAppOptions): Express {
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
+  const allowedOrigins = config.allowedOrigin.split(',').map((item) => item.trim()).filter(Boolean);
   app.use(
     cors({
-      origin: config.allowedOrigin,
+      origin: allowedOrigins.length <= 1 ? (allowedOrigins[0] ?? config.allowedOrigin) : allowedOrigins,
       credentials: true,
     }),
   );
