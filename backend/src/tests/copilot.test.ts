@@ -5,8 +5,10 @@ import { createApp } from '../app.js';
 import type { DbPool } from '../db/pool.js';
 import { createTestPool, testConfig } from './helpers.js';
 import { estimateCostUsd, estimateTokensFromText, FALLBACK_PRICING } from '../services/copilotCost.js';
-import { extractJsonObject, studyDesignSchema } from '../services/studyDesignSchema.js';
+import { extractJsonObject, formatZodIssues, studyDesignSchema } from '../services/studyDesignSchema.js';
 import { verifyCitedReferences } from '../services/literatureService.js';
+import { extractLiteratureQuery, recordMatchesQuery } from '../services/literatureQuery.js';
+import { normaliseStudyDesign } from '../services/studyNormalize.js';
 import { resetPpqModelsCache } from '../services/ppqClient.js';
 import { resetRateLimitBuckets } from '../middleware/rateLimit.js';
 
@@ -111,6 +113,37 @@ describe('study schema and citation verification', () => {
     expect(extracted).toEqual({ ok: true });
   });
 
+  test('normalises numeric strings without inventing missing simulation parameters', () => {
+    const normalised = normaliseStudyDesign({
+      ...validStudy,
+      simulationPlan: {
+        ...validStudy.simulationPlan,
+        durationHours: '6',
+        variabilityEnabled: 'false',
+        experimentalEnvironment: {
+          ...validStudy.simulationPlan.experimentalEnvironment,
+          ph: '5.5',
+        },
+      },
+    }) as typeof validStudy;
+    expect(studyDesignSchema.parse(normalised).simulationPlan.durationHours).toBe(6);
+    const incomplete = normaliseStudyDesign({
+      researchTitle: 'Incomplete',
+      simulationPlan: { engine: 'virtual-lab' },
+    }) as { simulationPlan: { durationHours?: unknown; organismId?: unknown } };
+    expect(incomplete.simulationPlan.durationHours).toBeUndefined();
+    expect(incomplete.simulationPlan.organismId).toBeUndefined();
+  });
+
+  test('formats sanitised schema field errors', () => {
+    const parsed = studyDesignSchema.safeParse({ researchTitle: 'Only a title' });
+    expect(parsed.success).toBe(false);
+    if (parsed.success) return;
+    const fields = formatZodIssues(parsed.error);
+    expect(fields.some((item) => item.startsWith('researchQuestion'))).toBe(true);
+    expect(fields.join(' ')).not.toContain('PPQ');
+  });
+
   test('rejects invented citations that were not retrieved', () => {
     const result = verifyCitedReferences(
       [{ identifier: '99999999', title: 'Invented paper' }],
@@ -131,11 +164,24 @@ describe('study schema and citation verification', () => {
   });
 });
 
+describe('literature query extraction', () => {
+  test('extracts genes and diseases and filters irrelevant records', () => {
+    const plan = extractLiteratureQuery('Investigate TP53 in lung cancer educational models');
+    expect(plan.genes).toContain('TP53');
+    expect(plan.diseases).toContain('lung cancer');
+    expect(recordMatchesQuery({ title: 'TP53 mutations in lung cancer', summary: '' }, plan)).toBe(true);
+    expect(recordMatchesQuery({ title: 'Unrelated plant photosynthesis review', summary: '' }, plan)).toBe(false);
+  });
+});
+
 describe('Genesis Research Copilot API', () => {
   let pool: DbPool;
   let app: Express;
   const config = testConfig();
   let lastAuthHeader = '';
+  let completionCalls = 0;
+  let completionContent: unknown = validStudy;
+  let lastResponseFormat: unknown;
 
   const fetchImpl: typeof fetch = async (input, init) => {
     const url = String(input);
@@ -144,16 +190,26 @@ describe('Genesis Research Copilot API', () => {
     if (url.endsWith('/models')) {
       return jsonResponse({
         data: [
-          { id: 'openai/gpt-6.2-sol', pricing: { input_per_1M_tokens: 2.11, output_per_1M_tokens: 10.55 } },
-          { id: 'openai/gpt-6-luna', pricing: { input_per_1M_tokens: 0.1055, output_per_1M_tokens: 0.5275 } },
+          {
+            id: 'openai/gpt-6.2-sol',
+            supported_parameters: ['response_format', 'structured_outputs'],
+            pricing: { input_per_1M_tokens: 2.11, output_per_1M_tokens: 10.55 },
+          },
+          {
+            id: 'openai/gpt-6-luna',
+            supported_parameters: ['response_format', 'structured_outputs'],
+            pricing: { input_per_1M_tokens: 0.1055, output_per_1M_tokens: 0.5275 },
+          },
         ],
       });
     }
     if (url.endsWith('/chat/completions')) {
-      const payload = JSON.parse(String(init?.body ?? '{}')) as { model?: string };
+      completionCalls += 1;
+      const payload = JSON.parse(String(init?.body ?? '{}')) as { model?: string; response_format?: unknown };
+      lastResponseFormat = payload.response_format;
       return jsonResponse({
         model: payload.model,
-        choices: [{ message: { content: JSON.stringify(validStudy) } }],
+        choices: [{ message: { content: JSON.stringify(completionContent) } }],
         usage: { prompt_tokens: 100, completion_tokens: 200, cost: 0.0123 },
       });
     }
@@ -190,6 +246,9 @@ describe('Genesis Research Copilot API', () => {
     resetRateLimitBuckets();
     resetPpqModelsCache();
     lastAuthHeader = '';
+    completionCalls = 0;
+    completionContent = validStudy;
+    lastResponseFormat = undefined;
   });
 
   async function signIn(email: string) {
@@ -247,6 +306,64 @@ describe('Genesis Research Copilot API', () => {
     expect(res.body.actualUsd).toBe(0.0123);
     expect(lastAuthHeader).toBe(`Bearer ${config.ppqApiKey}`);
     expect(JSON.stringify(res.body)).not.toContain(config.ppqApiKey);
+    expect(JSON.stringify(lastResponseFormat)).toContain('json_schema');
+    expect(completionCalls).toBe(1);
+  });
+
+  test('invalid PPQ study responses return field-level errors and keep billed usage', async () => {
+    completionContent = { researchTitle: 'Incomplete study only' };
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({
+      email: 'researcher@example.com',
+      password: 'copilot-test-password',
+    });
+    const res = await agent.post('/api/copilot/generate').send({
+      purpose: 'study-design',
+      objective: 'Incomplete schema regression objective for educational modelling',
+      approveExpensive: true,
+      forceDuplicate: true,
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('STUDY_SCHEMA_INVALID');
+    expect(res.body.error.message).toContain('researchQuestion');
+    expect(completionCalls).toBe(1);
+
+    const usage = await pool.query<{ actual_usd: string | number; prompt_tokens: number; status: string }>(
+      `SELECT actual_usd, prompt_tokens, status FROM copilot_usage
+       WHERE error_code = 'STUDY_SCHEMA_INVALID'
+       ORDER BY created_at DESC LIMIT 1`,
+    );
+    expect(usage.rows[0]?.status).toBe('failed');
+    expect(Number(usage.rows[0]?.actual_usd)).toBeCloseTo(0.0123, 6);
+    expect(Number(usage.rows[0]?.prompt_tokens)).toBe(100);
+
+    const status = await agent.get('/api/copilot/status');
+    expect(status.body.spend.dailySpentUsd).toBeGreaterThanOrEqual(0.0123);
+  });
+
+  test('normalisable incomplete types can succeed without inventing scientific fields', async () => {
+    completionContent = {
+      ...validStudy,
+      simulationPlan: {
+        ...validStudy.simulationPlan,
+        durationHours: '6',
+        variabilityEnabled: 'false',
+      },
+    };
+    const agent = request.agent(app);
+    await agent.post('/api/auth/login').send({
+      email: 'researcher@example.com',
+      password: 'copilot-test-password',
+    });
+    const res = await agent.post('/api/copilot/generate').send({
+      purpose: 'study-design',
+      objective: 'Numeric string normalisation objective for educational pH modelling',
+      approveExpensive: true,
+      forceDuplicate: true,
+    });
+    expect(res.status).toBe(200);
+    expect(res.body.study.simulationPlan.durationHours).toBe(6);
+    expect(completionCalls).toBe(1);
   });
 
   test('duplicate requests are rejected', async () => {

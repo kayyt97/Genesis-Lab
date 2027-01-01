@@ -23,6 +23,7 @@ import {
   ANALYSIS_SYSTEM_PROMPT,
   CLASSIFY_SYSTEM_PROMPT,
   STUDY_DESIGN_SYSTEM_PROMPT,
+  buildAnalysisUserPrompt,
   buildStudyDesignUserPrompt,
 } from '../services/copilotPrompts.js';
 import {
@@ -43,9 +44,12 @@ import {
   type RetrievedEvidenceRecord,
 } from '../services/literatureService.js';
 import { createPpqCompletion, loadPpqPricing } from '../services/ppqClient.js';
+import { ANALYSIS_JSON_SCHEMA, CLASSIFY_JSON_SCHEMA, STUDY_DESIGN_JSON_SCHEMA } from '../services/jsonSchemas.js';
+import { normaliseAnalysis, normaliseStudyDesign } from '../services/studyNormalize.js';
 import {
   analysisSchema,
   extractJsonObject,
+  formatZodIssues,
   studyDesignSchema,
   type StudyDesign,
 } from '../services/studyDesignSchema.js';
@@ -239,6 +243,7 @@ export function copilotRouter(
     req.on('close', onClose);
 
     let requestId: string | null = null;
+    let reconciled = false;
     try {
       if (!config.ppqApiKey) {
         throw serviceUnavailable('COPILOT_NOT_CONFIGURED', 'PPQ_API_KEY is not configured on the server.');
@@ -280,11 +285,9 @@ export function copilotRouter(
                 { role: 'system' as const, content: ANALYSIS_SYSTEM_PROMPT },
                 {
                   role: 'user' as const,
-                  content: JSON.stringify({
+                  content: buildAnalysisUserPrompt({
                     study: body.study ?? null,
-                    actualSimulationResults: body.simulationResults ?? null,
-                    instruction:
-                      'Interpret only the supplied actual simulation results. Do not invent numerical findings.',
+                    simulationResults: body.simulationResults ?? null,
                   }),
                 },
               ]
@@ -326,6 +329,13 @@ export function copilotRouter(
       });
       requestId = reservation.requestId;
 
+      const schemaForPurpose =
+        body.purpose === 'study-design'
+          ? { name: 'genesis_study_design', schema: STUDY_DESIGN_JSON_SCHEMA as unknown as Record<string, unknown> }
+          : body.purpose === 'analysis'
+            ? { name: 'genesis_study_analysis', schema: ANALYSIS_JSON_SCHEMA as unknown as Record<string, unknown> }
+            : { name: 'genesis_research_classification', schema: CLASSIFY_JSON_SCHEMA as unknown as Record<string, unknown> };
+
       const completion = await createPpqCompletion(
         config,
         {
@@ -333,6 +343,7 @@ export function copilotRouter(
           messages,
           maxTokens,
           json: true,
+          jsonSchema: schemaForPurpose,
           signal: abort.signal,
         },
         fetchImpl,
@@ -356,12 +367,14 @@ export function copilotRouter(
           completionTokens: completion.completionTokens,
           errorCode: 'INVALID_MODEL_JSON',
         });
+        reconciled = true;
         throw badRequest('INVALID_MODEL_JSON', 'The model response could not be validated as structured JSON.');
       }
 
       if (body.purpose === 'study-design') {
-        const studyParsed = studyDesignSchema.safeParse(parsed);
+        const studyParsed = studyDesignSchema.safeParse(normaliseStudyDesign(parsed));
         if (!studyParsed.success) {
+          const fields = formatZodIssues(studyParsed.error);
           await reconcileSpend(pool, reservation.requestId, {
             status: 'failed',
             actualUsd,
@@ -369,7 +382,11 @@ export function copilotRouter(
             completionTokens: completion.completionTokens,
             errorCode: 'STUDY_SCHEMA_INVALID',
           });
-          throw badRequest('STUDY_SCHEMA_INVALID', 'The study design response failed schema validation.');
+          reconciled = true;
+          throw badRequest(
+            'STUDY_SCHEMA_INVALID',
+            `The study design response failed schema validation: ${fields.join('; ')}`,
+          );
         }
         const study = applyVerifiedReferences(studyParsed.data, evidence);
         await reconcileSpend(pool, reservation.requestId, {
@@ -378,6 +395,7 @@ export function copilotRouter(
           promptTokens: completion.promptTokens,
           completionTokens: completion.completionTokens,
         });
+        reconciled = true;
         res.json({
           requestId: reservation.requestId,
           model: completion.model,
@@ -394,8 +412,9 @@ export function copilotRouter(
       }
 
       if (body.purpose === 'analysis') {
-        const analysisParsed = analysisSchema.safeParse(parsed);
+        const analysisParsed = analysisSchema.safeParse(normaliseAnalysis(parsed));
         if (!analysisParsed.success) {
+          const fields = formatZodIssues(analysisParsed.error);
           await reconcileSpend(pool, reservation.requestId, {
             status: 'failed',
             actualUsd,
@@ -403,7 +422,11 @@ export function copilotRouter(
             completionTokens: completion.completionTokens,
             errorCode: 'ANALYSIS_SCHEMA_INVALID',
           });
-          throw badRequest('ANALYSIS_SCHEMA_INVALID', 'The analysis response failed schema validation.');
+          reconciled = true;
+          throw badRequest(
+            'ANALYSIS_SCHEMA_INVALID',
+            `The analysis response failed schema validation: ${fields.join('; ')}`,
+          );
         }
         await reconcileSpend(pool, reservation.requestId, {
           status: 'completed',
@@ -411,6 +434,7 @@ export function copilotRouter(
           promptTokens: completion.promptTokens,
           completionTokens: completion.completionTokens,
         });
+        reconciled = true;
         res.json({
           requestId: reservation.requestId,
           model: completion.model,
@@ -432,6 +456,7 @@ export function copilotRouter(
         promptTokens: completion.promptTokens,
         completionTokens: completion.completionTokens,
       });
+      reconciled = true;
       res.json({
         requestId: reservation.requestId,
         model: completion.model,
@@ -440,7 +465,7 @@ export function copilotRouter(
         classification: parsed,
       });
     } catch (err) {
-      if (requestId) {
+      if (requestId && !reconciled) {
         const cancelled = abort.signal.aborted || (err instanceof AppError && err.code === 'CANCELLED');
         await reconcileSpend(pool, requestId, {
           status: cancelled ? 'cancelled' : 'failed',

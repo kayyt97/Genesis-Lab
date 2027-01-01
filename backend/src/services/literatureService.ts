@@ -1,3 +1,5 @@
+import { extractLiteratureQuery, recordMatchesQuery, type LiteratureQueryPlan } from './literatureQuery.js';
+
 export type EvidenceLabel =
   | 'established'
   | 'emerging'
@@ -14,6 +16,7 @@ export type RetrievedEvidenceRecord = {
   retrievedOn: string;
   evidenceLabel: EvidenceLabel;
   relation?: 'causal' | 'association' | 'reference' | 'unknown';
+  verificationStatus?: 'retrieved-unverified' | 'verified-supporting' | 'unavailable';
 };
 
 export type FetchLike = typeof fetch;
@@ -53,6 +56,15 @@ function addUnavailable(
     retrievedOn: today(),
     evidenceLabel: 'insufficient',
     relation: 'unknown',
+    verificationStatus: 'unavailable',
+  });
+}
+
+function pushRecord(records: RetrievedEvidenceRecord[], record: RetrievedEvidenceRecord, plan: LiteratureQueryPlan): void {
+  if (record.identifier !== 'unavailable' && !recordMatchesQuery(record, plan)) return;
+  records.push({
+    ...record,
+    verificationStatus: record.identifier === 'unavailable' ? 'unavailable' : 'retrieved-unverified',
   });
 }
 
@@ -62,6 +74,8 @@ export async function retrieveScientificEvidence(
 ): Promise<RetrievedEvidenceRecord[]> {
   const q = query.trim();
   if (!q) return [];
+  const plan = extractLiteratureQuery(q);
+  const search = plan.searchTerms.join(' ');
   const records: RetrievedEvidenceRecord[] = [];
   const retrievedOn = today();
 
@@ -70,7 +84,7 @@ export async function retrieveScientificEvidence(
       try {
         const pubmed = await fetchJson<{ esearchresult?: { idlist?: string[] } }>(
           fetchImpl,
-          `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=4&term=${encodeURIComponent(q)}`,
+          `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=4&term=${encodeURIComponent(search)}`,
         );
         const ids = pubmed.esearchresult?.idlist ?? [];
         if (!ids.length) return;
@@ -83,7 +97,7 @@ export async function retrieveScientificEvidence(
         for (const id of ids) {
           const item = summary.result?.[id];
           if (!item?.title) continue;
-          records.push({
+          pushRecord(records, {
             source: 'PubMed',
             title: item.title,
             identifier: id,
@@ -92,7 +106,7 @@ export async function retrieveScientificEvidence(
             retrievedOn,
             evidenceLabel: 'emerging',
             relation: 'unknown',
-          });
+          }, plan);
         }
       } catch {
         addUnavailable(records, 'PubMed', 'https://pubmed.ncbi.nlm.nih.gov/');
@@ -104,11 +118,11 @@ export async function retrieveScientificEvidence(
           resultList?: { result?: Array<{ id?: string; title?: string; doi?: string; pmid?: string; journalTitle?: string; pubYear?: string }> };
         }>(
           fetchImpl,
-          `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&pageSize=4`,
+          `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(search)}&format=json&pageSize=4`,
         );
         for (const item of europe.resultList?.result ?? []) {
           if (!item.title || !item.id) continue;
-          records.push({
+          pushRecord(records, {
             source: 'Europe PMC',
             title: item.title,
             identifier: item.pmid ?? item.doi ?? item.id,
@@ -119,7 +133,7 @@ export async function retrieveScientificEvidence(
             retrievedOn,
             evidenceLabel: 'emerging',
             relation: 'unknown',
-          });
+          }, plan);
         }
       } catch {
         addUnavailable(records, 'Europe PMC', 'https://europepmc.org/');
@@ -127,25 +141,28 @@ export async function retrieveScientificEvidence(
     })(),
     (async () => {
       try {
-        const gene = await fetchJson<{
-          reports?: Array<{ gene?: { gene_id?: string | number; symbol?: string; description?: string } }>;
-        }>(
-          fetchImpl,
-          `https://api.ncbi.nlm.nih.gov/datasets/v2/gene/symbol/${encodeURIComponent(q.split(/\s+/)[0] ?? q)}/taxon/9606`,
-        );
-        for (const report of gene.reports ?? []) {
-          const item = report.gene;
-          if (!item?.gene_id || !item.symbol) continue;
-          records.push({
-            source: 'NCBI Gene',
-            title: `${item.symbol}: ${item.description ?? 'NCBI Gene record'}`,
-            identifier: String(item.gene_id),
-            url: `https://www.ncbi.nlm.nih.gov/gene/${item.gene_id}`,
-            summary: item.description ?? 'NCBI Gene record retrieved.',
-            retrievedOn,
-            evidenceLabel: 'established',
-            relation: 'reference',
-          });
+        const symbols = plan.genes.length ? plan.genes.slice(0, 3) : [];
+        for (const symbol of symbols) {
+          const gene = await fetchJson<{
+            reports?: Array<{ gene?: { gene_id?: string | number; symbol?: string; description?: string } }>;
+          }>(
+            fetchImpl,
+            `https://api.ncbi.nlm.nih.gov/datasets/v2/gene/symbol/${encodeURIComponent(symbol)}/taxon/9606`,
+          );
+          for (const report of gene.reports ?? []) {
+            const item = report.gene;
+            if (!item?.gene_id || !item.symbol) continue;
+            pushRecord(records, {
+              source: 'NCBI Gene',
+              title: `${item.symbol}: ${item.description ?? 'NCBI Gene record'}`,
+              identifier: String(item.gene_id),
+              url: `https://www.ncbi.nlm.nih.gov/gene/${item.gene_id}`,
+              summary: item.description ?? 'NCBI Gene record retrieved.',
+              retrievedOn,
+              evidenceLabel: 'established',
+              relation: 'reference',
+            }, plan);
+          }
         }
       } catch {
         addUnavailable(records, 'NCBI Gene', 'https://www.ncbi.nlm.nih.gov/gene/');
@@ -155,7 +172,7 @@ export async function retrieveScientificEvidence(
       try {
         const clinvar = await fetchJson<{ esearchresult?: { idlist?: string[] } }>(
           fetchImpl,
-          `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&retmode=json&retmax=3&term=${encodeURIComponent(q)}`,
+          `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&retmode=json&retmax=3&term=${encodeURIComponent(search)}`,
         );
         const ids = clinvar.esearchresult?.idlist ?? [];
         if (!ids.length) return;
@@ -168,7 +185,7 @@ export async function retrieveScientificEvidence(
         for (const id of ids) {
           const item = summary.result?.[id];
           if (!item?.title) continue;
-          records.push({
+          pushRecord(records, {
             source: 'ClinVar',
             title: item.title,
             identifier: item.accession ?? id,
@@ -179,7 +196,7 @@ export async function retrieveScientificEvidence(
             retrievedOn,
             evidenceLabel: 'emerging',
             relation: 'unknown',
-          });
+          }, plan);
         }
       } catch {
         addUnavailable(records, 'ClinVar', 'https://www.ncbi.nlm.nih.gov/clinvar/');
@@ -191,10 +208,10 @@ export async function retrieveScientificEvidence(
           response?: { docs?: Array<{ mappedTrait?: string; shortForm?: string[]; associationCount?: number }> };
         }>(
           fetchImpl,
-          `https://www.ebi.ac.uk/gwas/api/search?q=${encodeURIComponent(q)}`,
+          `https://www.ebi.ac.uk/gwas/api/search?q=${encodeURIComponent(plan.diseases[0] ?? search)}`,
         );
         for (const doc of (gwas.response?.docs ?? []).filter((item) => item.mappedTrait).slice(0, 3)) {
-          records.push({
+          pushRecord(records, {
             source: 'GWAS Catalog',
             title: doc.mappedTrait ?? q,
             identifier: doc.shortForm?.[0] ?? doc.mappedTrait ?? q,
@@ -203,7 +220,7 @@ export async function retrieveScientificEvidence(
             retrievedOn,
             evidenceLabel: 'emerging',
             relation: 'association',
-          });
+          }, plan);
         }
       } catch {
         addUnavailable(records, 'GWAS Catalog', 'https://www.ebi.ac.uk/gwas/');
@@ -211,14 +228,14 @@ export async function retrieveScientificEvidence(
     })(),
     (async () => {
       try {
-        const symbol = (q.match(/\b[A-Z0-9-]{2,12}\b/) ?? [])[0];
+        const symbol = plan.genes[0];
         if (!symbol) return;
         const ensembl = await fetchJson<{ id?: string; display_name?: string; description?: string }>(
           fetchImpl,
           `https://rest.ensembl.org/lookup/symbol/homo_sapiens/${encodeURIComponent(symbol)}?content-type=application/json`,
         );
         if (!ensembl.id) return;
-        records.push({
+        pushRecord(records, {
           source: 'Ensembl',
           title: ensembl.display_name ?? symbol,
           identifier: ensembl.id,
@@ -227,7 +244,7 @@ export async function retrieveScientificEvidence(
           retrievedOn,
           evidenceLabel: 'established',
           relation: 'reference',
-        });
+        }, plan);
       } catch {
         addUnavailable(records, 'Ensembl', 'https://www.ensembl.org/');
       }
@@ -238,11 +255,11 @@ export async function retrieveScientificEvidence(
           results?: Array<{ primaryAccession?: string; uniProtkbId?: string; proteinDescription?: { recommendedName?: { fullName?: { value?: string } } } }>;
         }>(
           fetchImpl,
-          `https://rest.uniprot.org/uniprotkb/search?query=${encodeURIComponent(q)}&size=3&fields=accession,id,protein_name`,
+          `https://rest.uniprot.org/uniprotkb/search?query=${encodeURIComponent(plan.genes[0] ?? search)}&size=3&fields=accession,id,protein_name`,
         );
         for (const item of uniprot.results ?? []) {
           if (!item.primaryAccession) continue;
-          records.push({
+          pushRecord(records, {
             source: 'UniProt',
             title: item.proteinDescription?.recommendedName?.fullName?.value ?? item.uniProtkbId ?? item.primaryAccession,
             identifier: item.primaryAccession,
@@ -251,7 +268,7 @@ export async function retrieveScientificEvidence(
             retrievedOn,
             evidenceLabel: 'established',
             relation: 'reference',
-          });
+          }, plan);
         }
       } catch {
         addUnavailable(records, 'UniProt', 'https://www.uniprot.org/');
@@ -286,7 +303,7 @@ export function verifyCitedReferences(
     const match = keys.map((key) => index.get(key)).find(Boolean);
     if (match && match.identifier !== 'unavailable') {
       if (!verified.some((item) => item.identifier === match.identifier && item.source === match.source)) {
-        verified.push(match);
+        verified.push({ ...match, verificationStatus: 'verified-supporting' });
       }
     } else {
       rejected.push({

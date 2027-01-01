@@ -131,7 +131,7 @@ export async function saveCopilotSettings(
 async function sumSpend(pool: DbPool, sinceIso: string): Promise<{ spent: number; reserved: number }> {
   const result = await pool.query<{ spent: string | number; reserved: string | number }>(
     `SELECT
-        COALESCE(SUM(CASE WHEN status = 'completed' THEN actual_usd ELSE 0 END), 0) AS spent,
+        COALESCE(SUM(CASE WHEN status IN ('completed', 'failed') THEN actual_usd ELSE 0 END), 0) AS spent,
         COALESCE(SUM(CASE WHEN status = 'reserved' THEN reserved_usd ELSE 0 END), 0) AS reserved
      FROM copilot_usage
      WHERE created_at >= $1`,
@@ -166,7 +166,7 @@ export async function assertRateLimit(
   const since = new Date(Date.now() - settings.rateLimitWindowMs).toISOString();
   const result = await pool.query<{ count: string | number }>(
     `SELECT COUNT(*) AS count FROM copilot_usage
-     WHERE user_id = $1 AND created_at >= $2 AND status IN ('reserved', 'completed')`,
+     WHERE user_id = $1 AND created_at >= $2 AND status IN ('reserved', 'completed', 'failed')`,
     [userId, since],
   );
   if (asNumber(result.rows[0]?.count ?? 0) >= settings.rateLimitMax) {
@@ -259,6 +259,22 @@ export async function reconcileSpend(
     errorCode?: string;
   },
 ): Promise<void> {
+  const existing = await pool.query<{
+    actual_usd: string | number;
+    prompt_tokens: number;
+    completion_tokens: number;
+    error_code: string | null;
+  }>(
+    `SELECT actual_usd, prompt_tokens, completion_tokens, error_code
+     FROM copilot_usage WHERE request_id = $1`,
+    [requestId],
+  );
+  const row = existing.rows[0];
+  const actualUsd = result.actualUsd === 0 && row && Number(row.actual_usd) > 0 ? Number(row.actual_usd) : result.actualUsd;
+  const promptTokens = result.promptTokens === 0 && row && row.prompt_tokens > 0 ? row.prompt_tokens : result.promptTokens;
+  const completionTokens =
+    result.completionTokens === 0 && row && row.completion_tokens > 0 ? row.completion_tokens : result.completionTokens;
+
   await pool.query(
     `UPDATE copilot_usage SET
       status = $2,
@@ -272,10 +288,10 @@ export async function reconcileSpend(
     [
       requestId,
       result.status,
-      result.actualUsd,
-      result.promptTokens,
-      result.completionTokens,
-      result.errorCode ?? null,
+      actualUsd,
+      promptTokens,
+      completionTokens,
+      result.errorCode ?? row?.error_code ?? null,
     ],
   );
 }
